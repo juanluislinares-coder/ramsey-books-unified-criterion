@@ -1,0 +1,469 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,longtable,array,calc,tikz}
+\usepackage[margin=0.95in,top=0.8in,bottom=0.85in,footskip=0.4in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A unified criterion for book Ramsey numbers and 36 new values},pdfauthor={Juan Luis Linares O.}}
+\definecolor{rojo}{HTML}{C0322B}\definecolor{azul}{HTML}{2F5FA8}
+\newcounter{none}\newcommand{\real}[1]{#1}\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}\newcommand{\fuente}[1]{{\small\color{black!65}#1\par}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}\setlength{\emergencystretch}{3em}\setlength{\LTleft}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A unified criterion for book Ramsey numbers and 36 new values\par}\vspace{9pt}
+{\large Juan Luis Linares O.}\\[2pt]
+{\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
+28 December 2026
+\end{center}
+\subsection*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+A book \(B_k\) is the union of \(k\) triangles sharing an edge. For integers \(1\le a\le b\), we associate two sequences of length \(a+b\) with each coloring in our two-block construction. We prove that if the sum of their periodic autocorrelations is nonpositive at every nonzero shift, then \(2(a+b)+1\le R(B_a,B_b)\le2(a+b)+2\). For \(b-a\le4\), the same inequality yields \(R(B_a,B_b)=2(a+b)+1\) under explicit arithmetic conditions on \(b\). The inequality also implies \((b-a)^2+3r^2\le2(a+b)-1\), where \(r\) is the entry at index zero of the first sequence. This in turn yields the upper bound. Using S1N, an artificial intelligence system for optimization created by the author, we found such sequences for 65 pairs \((a,b)\) with Ramsey numbers ranging from 41 to 435. For 36 of these pairs, which the author first announced in earlier notes, we found no prior published determination of the Ramsey number. We formally verified the theorem and all 65 cases in Lean 4.
+
+\textbf{Keywords:} Ramsey numbers, book graphs, periodic autocorrelation, circulant graphs, optimization, artificial intelligence, formal verification.
+
+\section{Introduction}
+
+The Ramsey number \(R(B_a,B_b)\) is the least \(N\) such that every red-blue coloring of the edges of the complete graph \(K_N\) contains a red book \(B_a\) or a blue book \(B_b\). Its study began with Rousseau and Sheehan {[}1{]}; the known values and bounds are collected in Radziszowski\textquotesingle s survey {[}2, Section 5.3{]}. The smallest case gives the classical result \(R(B_1,B_1)=R(3,3)=6\).
+
+Some of the best known lower bounds for nearly diagonal book Ramsey numbers come from block-circulant graphs with two blocks {[}3, 4{]}. When the two diagonal blocks represent complementary graphs, the condition that the coloring avoid both forbidden books reduces to an autocorrelation inequality {[}5, Lemma 1; 6, Lemma 1; 7, Section 2{]}. We express this inequality in terms of two sequences and a distinguished entry \(r\) for arbitrary \(b-a\). A single theorem then yields both bounds and, under additional hypotheses, the exact value.
+
+Theorem 1 draws in part on previously known results, namely the two-block criterion, the general upper bound and the sharp upper bounds in Table 1. We cite each result where it is used. Part (a) was previously proved for an infinite family: \(a+b=q^2\), where \(q\) is a prime power, \(q\equiv3\pmod4\), and \(b-a\) is odd with \(1\le b-a\le q\) {[}6, Theorem 4{]}. In the special case \(d=b-a=2\), \(b\) even and \(r=-1\), Ardila had already published an equivalent condition on two sequences, as well as an equivalent expression for the slack of Section 5.1 {[}6, Theorem 5 and its proof{]}. For arbitrary differences, we found no published statement of inequality (b), of the fact that (b) always implies the hypothesis of the upper bound, or of the combined result. Inequality (b) follows in a few lines from known identities. Our main contribution is the determination of 36 exact book Ramsey numbers for which we found no published determination predating our notes.
+
+Section 2 fixes the notation, Section 3 states the theorem and Section 4 proves it. Sections 5 and 6 describe the search and the 65 values. Section 7 discusses the limitations of the method.
+
+\section{Definitions}
+
+Let \(a\) and \(b\) be integers satisfying \(1\le a\le b\), and set \(m=a+b\) and \(d=b-a\). Let \(A\) and \(B\) be subsets of \(\mathbb Z_m\) with \(A=-A\), \(0\notin A\) and \(|B|=a\).
+
+\textbf{The two sequences.} Define \(P,Q:\mathbb Z_m\to\mathbb Z\) by \[\begin{aligned}P(0)&=r:=2|A|-m+1,\\P(j)&=+1\ \text{ if }j\in A,\quad -1\ \text{ if }j\notin A\quad(j\ne0),\\Q(j)&=+1\ \text{ if }j\in B,\quad -1\ \text{ if }j\notin B.\end{aligned}\tag{1}\]
+
+\fuente{Source: this work. The choice of \(r\) at index zero allows us to combine in a single sum the terms that appear separately in {[}5, eqs. (5) and (6); 6, eq. (9){]}. For \(d=2\), \(b\) even and \(r=-1\), it is equivalent to the form in {[}6, Theorem 5(4){]}, which uses the opposite signs.}
+
+\textbf{Periodic autocorrelation.} For \(F:\mathbb Z_m\to\mathbb Z\), \[C_F(j)=\sum_{i\in\mathbb Z_m}F(i)\,F(i+j).\tag{2}\]
+
+\fuente{Source: standard definition; used for book Ramsey numbers in {[}5, Section 3{]}.}
+
+\textbf{The coloring.} Take two disjoint copies of \(\mathbb Z_m\) with vertices denoted by \(x_i\) and \(y_i\), respectively. The edge \(x_ix_k\) is red if \(k-i\in A\); the edge \(y_iy_k\) is red if \(k-i\notin A\); the edge \(x_iy_k\) is red if \(k-i\in B\). All other edges are blue. The graph has \(2(a+b)\) vertices.
+
+\fuente{Source: two circulant blocks, {[}3, 4{]}; with complementary blocks, {[}5, Lemma 1; 6, Lemma 1; 7, Section 2{]}.}
+
+\begin{center}
+\begin{tikzpicture}
+\draw[azul!45,line width=.4pt] (1.411,-1.942)--(0.000,2.400);
+\draw[azul!45,line width=.4pt] (-1.411,-1.942)--(0.000,2.400);
+\draw[azul!45,line width=.4pt] (-1.411,-1.942)--(2.283,0.742);
+\draw[azul!45,line width=.4pt] (-2.283,0.742)--(2.283,0.742);
+\draw[azul!45,line width=.4pt] (-2.283,0.742)--(1.411,-1.942);
+\draw[azul!45,line width=.4pt] (0.000,1.150)--(2.283,0.742);
+\draw[azul!45,line width=.4pt] (0.000,1.150)--(1.411,-1.942);
+\draw[azul!45,line width=.4pt] (0.000,1.150)--(-1.411,-1.942);
+\draw[azul!45,line width=.4pt] (0.000,1.150)--(-2.283,0.742);
+\draw[azul!45,line width=.4pt] (1.094,0.355)--(0.000,2.400);
+\draw[azul!45,line width=.4pt] (1.094,0.355)--(1.411,-1.942);
+\draw[azul!45,line width=.4pt] (1.094,0.355)--(-1.411,-1.942);
+\draw[azul!45,line width=.4pt] (1.094,0.355)--(-2.283,0.742);
+\draw[azul!45,line width=.4pt] (1.094,0.355)--(0.000,1.150);
+\draw[azul!45,line width=.4pt] (0.676,-0.930)--(0.000,2.400);
+\draw[azul!45,line width=.4pt] (0.676,-0.930)--(2.283,0.742);
+\draw[azul!45,line width=.4pt] (0.676,-0.930)--(-1.411,-1.942);
+\draw[azul!45,line width=.4pt] (0.676,-0.930)--(-2.283,0.742);
+\draw[azul!45,line width=.4pt] (0.676,-0.930)--(1.094,0.355);
+\draw[azul!45,line width=.4pt] (-0.676,-0.930)--(0.000,2.400);
+\draw[azul!45,line width=.4pt] (-0.676,-0.930)--(2.283,0.742);
+\draw[azul!45,line width=.4pt] (-0.676,-0.930)--(1.411,-1.942);
+\draw[azul!45,line width=.4pt] (-0.676,-0.930)--(-2.283,0.742);
+\draw[azul!45,line width=.4pt] (-0.676,-0.930)--(0.676,-0.930);
+\draw[azul!45,line width=.4pt] (-1.094,0.355)--(0.000,2.400);
+\draw[azul!45,line width=.4pt] (-1.094,0.355)--(2.283,0.742);
+\draw[azul!45,line width=.4pt] (-1.094,0.355)--(1.411,-1.942);
+\draw[azul!45,line width=.4pt] (-1.094,0.355)--(-1.411,-1.942);
+\draw[azul!45,line width=.4pt] (-1.094,0.355)--(0.000,1.150);
+\draw[azul!45,line width=.4pt] (-1.094,0.355)--(-0.676,-0.930);
+\draw[rojo,line width=1.4pt] (2.283,0.742)--(0.000,2.400);
+\draw[rojo,line width=1.4pt] (1.411,-1.942)--(2.283,0.742);
+\draw[rojo,line width=1.4pt] (-1.411,-1.942)--(1.411,-1.942);
+\draw[rojo,line width=1.4pt] (-2.283,0.742)--(0.000,2.400);
+\draw[rojo,line width=1.4pt] (-2.283,0.742)--(-1.411,-1.942);
+\draw[rojo,line width=1.4pt] (0.000,1.150)--(0.000,2.400);
+\draw[rojo,line width=1.4pt] (1.094,0.355)--(2.283,0.742);
+\draw[rojo,line width=1.4pt] (0.676,-0.930)--(1.411,-1.942);
+\draw[rojo,line width=1.4pt] (0.676,-0.930)--(0.000,1.150);
+\draw[rojo,line width=1.4pt] (-0.676,-0.930)--(-1.411,-1.942);
+\draw[rojo,line width=1.4pt] (-0.676,-0.930)--(0.000,1.150);
+\draw[rojo,line width=1.4pt] (-0.676,-0.930)--(1.094,0.355);
+\draw[rojo,line width=1.4pt] (-1.094,0.355)--(-2.283,0.742);
+\draw[rojo,line width=1.4pt] (-1.094,0.355)--(1.094,0.355);
+\draw[rojo,line width=1.4pt] (-1.094,0.355)--(0.676,-0.930);
+\fill (0.000,2.400) circle (2.4pt);
+\fill (0.000,1.150) circle (2.4pt);
+\fill (2.283,0.742) circle (2.4pt);
+\fill (1.094,0.355) circle (2.4pt);
+\fill (1.411,-1.942) circle (2.4pt);
+\fill (0.676,-0.930) circle (2.4pt);
+\fill (-1.411,-1.942) circle (2.4pt);
+\fill (-0.676,-0.930) circle (2.4pt);
+\fill (-2.283,0.742) circle (2.4pt);
+\fill (-1.094,0.355) circle (2.4pt);
+\end{tikzpicture}\\[6pt]
+\begin{minipage}{.88\linewidth}\small\textbf{Figure 1.} The coloring for $a=1$ and $b=4$, with $m=5$, $A=\{1,4\}$ and $B=\{0\}$. The red (thick) edges form the Petersen graph. There are no red triangles, and no blue edge lies in more than 3 blue triangles. By Theorem 1, $R(B_1,B_4)=11$, a known value [1].\end{minipage}
+\end{center}
+
+
+\section{The theorem}
+
+\begin{quote}
+\textbf{Theorem 1.} Let \(a,b,A,B,P,Q\) be as in Section 2. The coloring contains neither a red book \(B_a\) nor a blue book \(B_b\) if and only if \[C_P(j)+C_Q(j)\le0\qquad\text{for all }j\ne0.\tag{3}\] If (3) holds, then:
+
+\textbf{(a)} \(\;2(a+b)+1\;\le\;R(B_a,B_b)\;\le\;2(a+b)+2\).
+
+\textbf{(b)} \(\;d^2+3r^2\;\le\;2(a+b)-1\).
+
+\textbf{(c)} \(\;R(B_a,B_b)=2(a+b)+1\) in the cases of Table 1.
+\end{quote}
+
+\fuente{Source: condition (3) is equivalent to the criteria of {[}5, eqs. (5) and (6); 6, eq. (9); 7, inequality (1){]}, written here in terms of the two sequences in (1).}
+
+\textbf{Table 1. Sufficient conditions for determining the exact value under hypothesis (3)}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.05}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.15}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.42}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.38}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R(B_a,B_b)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Condition on \(b\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source of the upper bound
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & \(4b+1\) & a prime \(p\equiv3\pmod 4\) divides \(4b+1\) exactly once & {[}1{]}; {[}2, 5.3(g){]} \\
+1 & \(4b-1\) & none & {[}1{]}; {[}2, 5.3(h){]} \\
+2 & \(4b-3\) & \(b\ne6\) & {[}8, Theorem 1.2{]} \\
+3 & \(4b-5\) & \(b-1\) is not a perfect square & {[}5, Theorem 1, eq. (8){]} \\
+4 & \(4b-7\) & \(b\) even, \(b\ne70\) & {[}6, Theorem 1, eq. (5){]} \\
+\end{longtable}
+}
+
+\textbf{Remark 1.} For \(d=4\) and \(b\) odd, \(R(B_a,B_b)\le4b-7\) also holds {[}9, 10{]}, so (3) gives the exact value. That case is not included in our formal verification.
+
+\textbf{Remark 2.} Both bounds in part (a) are attained. For each of the pairs \((1,1)\) and \((4,6)\), there are sequences satisfying (3), and the upper bound \(2(a+b)+2\) is attained, giving \(R(B_1,B_1)=6\) and \(R(B_4,B_6)=22\), respectively {[}2, Table IXa{]}. Both pairs are excluded from Table 1. Nor can the condition for \(d=3\) be omitted. For \((7,10)\), where \(b-1\) is a perfect square, the sets \(A=\{\pm1,\pm2,\pm3,\pm7\}\) and \(B=\{0,1,2,4,6,9,12\}\) satisfy (3), and \(R(B_7,B_{10})=36=4b-4\) {[}2, Table IXa{]}.
+
+\section{Proof}
+
+\textbf{4.1. Pages and signs.} Consider a red-blue edge coloring of \(K_N\). Set \(s_{xy}=1\) if \(xy\) is red, \(s_{xy}=-1\) if \(xy\) is blue, and \(s_{xx}=0\). Let \(y_x=\sum_zs_{xz}\). Let \(p(xy)\) denote the number of monochromatic triangles containing \(xy\), equivalently the codegree of \(x\) and \(y\) in the graph of the color of \(xy\). This page count satisfies \[4\,p(xy)=N-4+s_{xy}(y_x+y_y)+\sum_zs_{xz}s_{yz}.\tag{4}\]
+
+\fuente{Source: {[}11, Lemma 7; 6, eq. (2){]}.}
+
+\textbf{4.2. Edges between the two blocks.} In the coloring of Section 2 we have \(y_x=r-d\) in the first block and \(y_x=-r-d\) in the second. For an edge joining the two blocks, the last sum in (4) vanishes because the two diagonal blocks of the sign matrix are negatives of one another and \(A=-A\). Hence \[p(xy)=a-1\ \text{if }xy\text{ is red},\qquad p(xy)=b-1\ \text{if }xy\text{ is blue}.\tag{5}\]
+
+\fuente{Source: {[}6, Lemma 1; 7, Section 2{]}. In either color, the page count attains its maximum permitted value for every admissible choice of \(A\) and \(B\).}
+
+\textbf{4.3. Edges inside a block.} Let \(F\) be the sequence \(P\) with its entry at index zero replaced by 0. For \(j\ne0\) we have \(C_P(j)=C_F(j)+2rF(j)\). Hence, for two distinct vertices in the same block whose indices differ by \(j\) modulo \(m\), (4) gives \[p(xy)=p_{\max}+\tfrac14\big(C_P(j)+C_Q(j)\big),\qquad p_{\max}=\begin{cases}a-1&\text{red}\\b-1&\text{blue.}\end{cases}\tag{6}\]
+
+\fuente{Source: this work, from (1), (2) and (4). By (6), condition (3) is equivalent to the criteria in {[}5, eqs. (5) and (6); 6, eq. (9); 7, inequality (1){]}.}
+
+By (5) and (6) there are no forbidden books if and only if (3) holds. Since the graph has \(2(a+b)\) vertices, (3) implies \(R(B_a,B_b)\ge2(a+b)+1\).
+
+\textbf{4.4. Part (b).} The sum of \(C_F\) over all shifts is the square of the sum of \(F\). The sums of the entries of \(P\) and \(Q\) are \(2r\) and \(-d\), respectively. Moreover, \(C_P(0)=r^2+m-1\) and \(C_Q(0)=m\). Therefore \[\sum_{j\ne0}\big(C_P(j)+C_Q(j)\big)=d^2+3r^2-\big(2(a+b)-1\big).\tag{7}\]
+
+\fuente{Source: this work, from (1) and (2).}
+
+Under (3), the left-hand side of (7) is nonpositive, which proves (b).
+
+\textbf{4.5. The upper bound.} Consider any red-blue edge coloring of \(K_N\). Define the slack of an edge \(xy\) to be \(a-1-p(xy)\) if it is red and \(b-1-p(xy)\) if it is blue. Let \(W\) be the sum of the slacks over all edges. Summing (4) over the edges, with \(S=(s_{xy})\) and \(\sum_{x<y}(S^2)_{xy}=\frac12\big(\sum_xy_x^2-N(N-1)\big)\), we obtain \[8W=\sum_x\Big[(N-1)\big(2(a+b)+1-N\big)-2d\,y_x-3y_x^2\Big].\tag{8}\]
+
+\fuente{Source: Goodman\textquotesingle s triangle count {[}12{]}; in this form, {[}5, Theorem 1, eq. (7){]}.}
+
+For \(N=2(a+b)+2\), each summand on the right-hand side of (8) is at most \(\frac{d^2}3-\big(2(a+b)+1\big)\). If there are no forbidden books, then \(W\ge0\). This yields the classical bound \[R(B_a,B_b)\le2(a+b)+2\qquad\text{if}\qquad d^2<3\big(2(a+b)+1\big).\tag{9}\]
+
+\fuente{Source: {[}2, 5.3(k); 6, eq. (1){]}. The bound is attributed to Rousseau and Sheehan {[}1{]} and to Parsons {[}13{]}.}
+
+The condition in (9) follows from (b), since \(d^2\le2(a+b)-1\). Hence (3) implies both inequalities in (a).
+
+\textbf{4.6. The exact value.} For \(N=2(a+b)+1\), (8) reduces to \[8W=-\sum_xy_x(3y_x+2d),\qquad y_x\ \text{even}.\tag{10}\]
+
+\fuente{Source: {[}5, Theorem 1, eq. (10){]}.}
+
+Suppose that the coloring contains neither forbidden book. Then every edge has nonnegative slack, so \(W\ge0\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(d\in\{0,1,2\}\), (10) forces \(y_x=0\) at every vertex and \(W=0\).
+\item
+  If \(d=3\), each \(y_x\) is \(0\) or \(-2\), and \(W=0\). By (4), \((S^2)_{xz}=-1-(6+y_x+y_z)s_{xz}\) for \(x\ne z\). Since \(S\) commutes with \(S^2\), \((y_x-y_z)\big((S^2)_{xz}-1\big)=0\). If \(y_x\ne y_z\), the entry \((S^2)_{xz}\) would be \(3\) or \(-5\), contradicting this equality. Thus \(y_x\) is constant. The value \(0\) would give the odd red degree \(2b-3\) in a graph with an odd number of vertices, \(4b-5\). Hence \(y_x=-2\) at every vertex.
+\item
+  If \(d=4\) and \(b\) is even, let \(t\) be the number of vertices with \(y_x=-2\). Each of them contributes \(4\) to the right-hand side of (10), and no other vertex contributes a positive amount, so \(8W\le4t\). At such a vertex both degrees and both page bounds, \(a-1\) and \(b-1\), are odd. In each color the sum of the incident page counts is even, since each monochromatic triangle of that color containing \(x\) is counted twice. Hence at least one page is missing in each color, and \(2W\ge2t\). It follows that \(t=0\), \(W=0\) and \(y_x=0\) at every vertex.
+\end{itemize}
+
+In all cases \(y_x\) is constant and every edge has zero slack, so the red graph is strongly regular. The multiplicities of its two nontrivial eigenvalues must be integers {[}14{]}. If \(y_x=0\), its parameters are \((2m+1,m,a-1,b)\) and the multiplicities are \(m\pm md/D\), where \(D=\sqrt{d^2+2m+1}\). For \(d=1\), \(d=2\), and \(d=4\) with \(b\) even, \(D\) must be an integer dividing \(2md=d(D^2-d^2-1)\); that is, \[\sqrt{d^2+2(a+b)+1}\ \text{ must be an integer dividing }\ d(d^2+1).\tag{11}\]
+
+\fuente{Source: integrality condition {[}14{]}; divisibility for even \(d\), {[}6, Theorem 2{]}; for \(d=2\), {[}8, Theorem 1.2{]}; for \(d=4\), {[}6, Theorem 1{]}.}
+
+For these three values of \(d\), \(d(d^2+1)\) is 2, 10 and 68, so only \(b=1\), \(b=6\) and \(b=70\) remain, respectively. The first would imply \(a=0\). For \(d=3\) the parameters are \((4b-5,2b-4,b-4,b-2)\) and the multiplicities are \(2b-3\pm\sqrt{b-1}\), which requires \(b-1\) to be a perfect square {[}5, Theorem 1{]}. For \(d=0\), the red graph would be a conference graph, so \(4b+1\) would be a sum of two squares {[}15{]}. The condition in Table 1 rules this out. Thus, in every case covered by Table 1, every red-blue edge coloring of the complete graph on \(2(a+b)+1\) vertices contains a red \(B_a\) or a blue \(B_b\). Together with the lower bound in (a), this proves (c). \hfill\(\blacksquare\)
+
+\textbf{4.7. Formal verification.} We formalized the proof of Theorem 1, including all cases in Table 1, in Lean 4 {[}16{]} using mathlib {[}17{]} for all integers \(1\le a\le b\). The program \emph{leanchecker} then rechecked every step in the Lean kernel.
+
+\section{Searching for the sequences}
+
+By Theorem 1, it suffices to find admissible sets \(A\) and \(B\) satisfying (3) to establish the lower bound. For example, although there are \(2^{93961}\) red-blue edge colorings of the complete graph on 434 vertices, it suffices to find two sequences of the form (1) of length 217 satisfying 108 inequalities. We conducted the search using S1N, an artificial intelligence system for optimization created by the author. S1N selects the sets \(A\) by a spectral criterion and searches for \(B\) by swaps, keeping a memory of recent moves. The resulting colorings are verified independently in Lean 4.
+
+\textbf{5.1. Slack.} For any vertex \(x\), let \(U\) be the sum of the edge slacks \(p_{\max}-p(xy)\) over the other vertices \(y\) of its block. From (6) and (7), \[U=\frac{2(a+b)-1-d^2-3r^2}4.\tag{12}\]
+
+\fuente{Source: this work, from (6) and (7); for \(d=2\) and \(b\) even, it is equivalent to the slack in {[}6, proof of Theorem 5(2c){]}.}
+
+If \(U<0\), no solution exists for that value of \(r\). In the 65 cases considered here, \(U\) ranges from 5 to 108.
+
+\textbf{5.2. Choosing \(A\).} Following {[}18{]}, we first fix \(A\) and then search for \(B\). Let \(\bar u=U/(m-1)\) and \(\hat P(k)=\sum_jP(j)\cos(2\pi jk/m)\). The energy of \(B\) at frequency \(k\) is \(\big|\sum_{j\in B}e^{2\pi ijk/m}\big|^2\). If every nonzero shift had the average slack \(\bar u\), this energy would be, for \(k\ne0\), \[e_k=\bar u+\frac{r^2+2m-1-\hat P(k)^2}4.\tag{13}\]
+
+\fuente{Source: this work; it is the Fourier transform of the autocorrelation identity with uniform slack. It is an ideal profile, because the actual slacks are integers.}
+
+For \(d=1\) and \(U>0\), when no additional symmetry is imposed, the sets \(A\) are ranked in decreasing order of \[K(A)=\sum_{k=1}^{h}\ln\Phi\!\left(\frac{e_k}\sigma\right)+0.20\,m\left\langle\Big(\frac{e_k}{\langle e\rangle}\Big)^2\right\rangle,\qquad\sigma^2=\bar u(1+\bar u)(m-2),\tag{14}\] where \(\Phi\) is the cumulative distribution function of the standard normal distribution, \(h=(m-1)/2\) and \(\langle\cdot\rangle\) is the mean over \(1\le k\le h\).
+
+\fuente{Source: this work. Formula (14) is empirical. We estimated the coefficient 0.20 by sampling at \(m=103\) and \(m=105\) and have no theoretical derivation of its value.}
+
+In a test on 194, 198 and 202 vertices, sizes not used for calibration, each group had 24 sets \(A\) per size and 100 searches per set. We counted distinct solutions for each \(A\), up to translation and reflection of \(B\). The totals were 193 with (14), 149 with our previous rule and 33 at random. The groups could share sets \(A\), and almost all of the advantage over the previous rule comes from the case of 194 vertices.
+
+\textbf{5.3. Searching for \(B\).} With \(A\) fixed, we initialize \(B\) at random and use tabu search {[}19{]} to exchange elements of \(B\) with elements of its complement, maintaining a tabu list and stopping once (3) holds. For small instances, we vary both sets. In some cases, we impose a symmetry: a unit \(u\ne1\) in \(\mathbb Z_m\) such that \(uA=A\) and \(uB\) is a translate of \(B\). Of the 65 solutions \((A,B)\) found, 25 have such a symmetry and 40 do not.
+
+\textbf{5.4. Remarks on the search.} The following observations are empirical and concern only the instance sizes tested.
+
+\begin{itemize}
+\tightlist
+\item
+  A small total excess over (3) did not indicate greater proximity to the known solutions.
+\item
+  For two choices of \(A\) on 174 vertices, a search accepting only improving swaps, with a memory of visited states, found approximately 5\% to 10\% as many solutions per million states evaluated as the full search did.
+\item
+  After a search using random swaps failed, we solved the last three cases with \(d=3\) in seconds by evaluating all possible swaps at each step.
+\end{itemize}
+
+\section{Results}
+
+We found sequences satisfying (3) for 65 pairs \((a,b)\). In each case, Theorem 1 yields \(R(B_a,B_b)=2(a+b)+1\).
+
+\begin{center}
+\begin{tikzpicture}
+\draw[black!15] (0.64,.45)--(0.64,-4.45);\node[font=\scriptsize] at (0.64,-4.8) {50};
+\draw[black!15] (2.23,.45)--(2.23,-4.45);\node[font=\scriptsize] at (2.23,-4.8) {100};
+\draw[black!15] (3.82,.45)--(3.82,-4.45);\node[font=\scriptsize] at (3.82,-4.8) {150};
+\draw[black!15] (5.41,.45)--(5.41,-4.45);\node[font=\scriptsize] at (5.41,-4.8) {200};
+\draw[black!15] (7.00,.45)--(7.00,-4.45);\node[font=\scriptsize] at (7.00,-4.8) {250};
+\draw[black!15] (8.59,.45)--(8.59,-4.45);\node[font=\scriptsize] at (8.59,-4.8) {300};
+\draw[black!15] (10.18,.45)--(10.18,-4.45);\node[font=\scriptsize] at (10.18,-4.8) {350};
+\draw[black!15] (11.77,.45)--(11.77,-4.45);\node[font=\scriptsize] at (11.77,-4.8) {400};
+\node[anchor=east,font=\small] at (0,0) {$b-a=0$};
+\draw[azul,line width=.4pt,fill=azul] (3.114,-0.28) rectangle (3.184,0.28);
+\draw[azul,line width=.4pt,fill=azul] (3.496,-0.28) rectangle (3.566,0.28);
+\draw[azul,line width=.4pt,fill=azul] (4.132,-0.28) rectangle (4.202,0.28);
+\draw[azul,line width=.4pt,fill=azul] (4.641,-0.28) rectangle (4.711,0.28);
+\draw[azul,line width=.4pt,fill=azul] (5.658,-0.28) rectangle (5.728,0.28);
+\draw[azul,line width=.4pt,fill=azul] (6.931,-0.28) rectangle (7.001,0.28);
+\node[anchor=east,font=\small] at (0,-1) {$b-a=1$};
+\draw[azul,line width=.4pt,fill=azul] (7.122,-1.28) rectangle (7.192,-0.72);
+\draw[azul,line width=.4pt,fill=azul] (7.249,-1.28) rectangle (7.319,-0.72);
+\draw[azul,line width=.4pt,fill=azul] (7.631,-1.28) rectangle (7.701,-0.72);
+\draw[azul,line width=.4pt,fill=azul] (8.267,-1.28) rectangle (8.337,-0.72);
+\draw[azul,line width=.4pt,fill=azul] (8.903,-1.28) rectangle (8.973,-0.72);
+\draw[azul,line width=.4pt,fill=azul] (9.285,-1.28) rectangle (9.355,-0.72);
+\draw[azul,line width=.4pt,fill=azul] (12.847,-1.28) rectangle (12.917,-0.72);
+\node[anchor=east,font=\small] at (0,-2) {$b-a=2$};
+\draw[azul,line width=.4pt,fill=azul] (2.987,-2.2800000000000002) rectangle (3.057,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (3.241,-2.2800000000000002) rectangle (3.311,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (3.496,-2.2800000000000002) rectangle (3.566,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (3.750,-2.2800000000000002) rectangle (3.820,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (4.005,-2.2800000000000002) rectangle (4.075,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (4.513,-2.2800000000000002) rectangle (4.583,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (4.768,-2.2800000000000002) rectangle (4.838,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (5.277,-2.2800000000000002) rectangle (5.347,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (6.295,-2.2800000000000002) rectangle (6.365,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (6.804,-2.2800000000000002) rectangle (6.874,-1.72);
+\draw[azul,line width=.4pt,fill=azul] (7.567,-2.2800000000000002) rectangle (7.637,-1.72);
+\node[anchor=east,font=\small] at (0,-3) {$b-a=3$};
+\draw[azul,line width=.4pt] (0.760,-3.2800000000000002) rectangle (0.830,-2.7199999999999998);
+\draw[azul,line width=.4pt] (1.142,-3.2800000000000002) rectangle (1.212,-2.7199999999999998);
+\draw[azul,line width=.4pt] (1.269,-3.2800000000000002) rectangle (1.339,-2.7199999999999998);
+\draw[azul,line width=.4pt] (1.524,-3.2800000000000002) rectangle (1.594,-2.7199999999999998);
+\draw[azul,line width=.4pt] (1.778,-3.2800000000000002) rectangle (1.848,-2.7199999999999998);
+\draw[azul,line width=.4pt] (1.905,-3.2800000000000002) rectangle (1.975,-2.7199999999999998);
+\draw[azul,line width=.4pt] (2.032,-3.2800000000000002) rectangle (2.102,-2.7199999999999998);
+\draw[azul,line width=.4pt] (2.287,-3.2800000000000002) rectangle (2.357,-2.7199999999999998);
+\draw[azul,line width=.4pt] (2.414,-3.2800000000000002) rectangle (2.484,-2.7199999999999998);
+\draw[azul,line width=.4pt] (2.541,-3.2800000000000002) rectangle (2.611,-2.7199999999999998);
+\draw[azul,line width=.4pt] (2.669,-3.2800000000000002) rectangle (2.739,-2.7199999999999998);
+\draw[azul,line width=.4pt] (2.796,-3.2800000000000002) rectangle (2.866,-2.7199999999999998);
+\draw[azul,line width=.4pt] (2.923,-3.2800000000000002) rectangle (2.993,-2.7199999999999998);
+\draw[azul,line width=.4pt] (3.050,-3.2800000000000002) rectangle (3.120,-2.7199999999999998);
+\draw[azul,line width=.4pt] (3.178,-3.2800000000000002) rectangle (3.248,-2.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (3.305,-3.2800000000000002) rectangle (3.375,-2.7199999999999998);
+\draw[azul,line width=.4pt] (3.432,-3.2800000000000002) rectangle (3.502,-2.7199999999999998);
+\draw[azul,line width=.4pt] (3.686,-3.2800000000000002) rectangle (3.756,-2.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (3.814,-3.2800000000000002) rectangle (3.884,-2.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (3.941,-3.2800000000000002) rectangle (4.011,-2.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (4.068,-3.2800000000000002) rectangle (4.138,-2.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (4.323,-3.2800000000000002) rectangle (4.393,-2.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (4.450,-3.2800000000000002) rectangle (4.520,-2.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (4.577,-3.2800000000000002) rectangle (4.647,-2.7199999999999998);
+\node[anchor=east,font=\small] at (0,-4) {$b-a=4$};
+\draw[azul,line width=.4pt] (0.315,-4.28) rectangle (0.385,-3.7199999999999998);
+\draw[azul,line width=.4pt] (0.569,-4.28) rectangle (0.639,-3.7199999999999998);
+\draw[azul,line width=.4pt] (0.824,-4.28) rectangle (0.894,-3.7199999999999998);
+\draw[azul,line width=.4pt] (1.078,-4.28) rectangle (1.148,-3.7199999999999998);
+\draw[azul,line width=.4pt] (1.333,-4.28) rectangle (1.403,-3.7199999999999998);
+\draw[azul,line width=.4pt] (1.587,-4.28) rectangle (1.657,-3.7199999999999998);
+\draw[azul,line width=.4pt] (1.842,-4.28) rectangle (1.912,-3.7199999999999998);
+\draw[azul,line width=.4pt] (2.096,-4.28) rectangle (2.166,-3.7199999999999998);
+\draw[azul,line width=.4pt] (2.351,-4.28) rectangle (2.421,-3.7199999999999998);
+\draw[azul,line width=.4pt] (2.605,-4.28) rectangle (2.675,-3.7199999999999998);
+\draw[azul,line width=.4pt] (2.859,-4.28) rectangle (2.929,-3.7199999999999998);
+\draw[azul,line width=.4pt] (3.114,-4.28) rectangle (3.184,-3.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (3.368,-4.28) rectangle (3.438,-3.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (3.623,-4.28) rectangle (3.693,-3.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (3.877,-4.28) rectangle (3.947,-3.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (4.132,-4.28) rectangle (4.202,-3.7199999999999998);
+\draw[azul,line width=.4pt,fill=azul] (4.386,-4.28) rectangle (4.456,-3.7199999999999998);
+\end{tikzpicture}\\[6pt]
+\begin{minipage}{.88\linewidth}\small\textbf{Figure 2.} The 65 values of $R(B_a,B_b)$, by the difference $b-a$. Hollow marks are the 29 values published earlier in [25].\end{minipage}
+\end{center}
+
+
+\textbf{Table 2. Exact Ramsey numbers for the 65 pairs.} In each row, \(b=(R-1+2d)/4\) and \(a=b-d\). An asterisk (*) indicates a result previously published in {[}20{]} or {[}25{]}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.05}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.85}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cases
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R(B_a,B_b)=2(a+b)+1\)
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 6 & 129, 141, 161, 177, 209, 249 \\
+1 & 7 & 255, 259, 271, 291, 311, 323, 435 \\
+2 & 11 & 125, 133, 141, 149, 157, 173, 181, 197, 229, 245, 269 \\
+3 & 24 & 55*, 67*, 71*, 79*, 87*, 91*, 95*, 103*, 107*, 111*, 115*, 119*, 123*, 127*, 131*, 135, 139*, 147*, 151, 155, 159, 167, 171, 175 \\
+4 & 17 & 41*, 49*, 57*, 65*, 73*, 81*, 89*, 97*, 105*, 113*, 121*, 129*, 137, 145, 153, 161, 169 \\
+\end{longtable}
+}
+
+All 29 marked values appear in {[}25{]}, dated 20 December 2026; 14 of them had already appeared in {[}20{]}, dated 17 December. Our search found them later and independently. For the remaining 36 pairs, which give 34 distinct numbers, we found no published determination predating our announcements in {[}21{]}. Our pair-by-pair review of the literature, conducted through 28 December 2026, included {[}2, 5, 6, 7, 20, 22, 23, 25{]}.
+
+\textbf{Prediction recorded in advance.} For \(d=3\) and \(d=4\) we selected 41 cases of Table 1 with \(12\le b\le45\) for which the sources reviewed up to then gave no value. Before searching, we predicted that solutions would be found for at least 70\% of the 27 cases with \(b\le34\), and we required every solution to pass two independent checks. The first pass yielded solutions for 23 of them (85\%). We later learned of {[}20{]} and {[}25{]}, where all 27 values had already been published, so this test measures the method and contributes no new values. With additional time, and with symmetry in some cases, we found solutions for all 41. For 12 of the 14 cases with \(b\ge35\) we found no prior publication.
+
+\textbf{Table 3. Verification of the 65 cases}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Lean 4: each case as a consequence of Theorem 1 & 65 of 65 \\
+Second check, with \emph{leanchecker} & no errors \\
+Direct count over all edges & 911,621 edges, 0 forbidden books \\
+Comparison of condition (3) with the direct count & agreement in 65 of 65 cases \\
+All 65 solutions with one element of \(B\) deliberately replaced in each & all 65 rejected \\
+\end{longtable}
+}
+
+\section{Discussion}
+
+\textbf{Existence.} Theorem 1 does not claim that sequences satisfying (3) exist for every pair. An exhaustive enumeration for \(3\le a+b\le27\) identified 68 pairs for which \(U\ge0\) for some admissible \(r\). Of these, 57 admit a solution to (3). For \(d=1\) it is conjectured that \(R(B_{n-1},B_n)=4n-1\) for all \(n\ge2\) {[}2, 5.3(h){]}.
+
+\textbf{Larger differences.} For \(d\ge5\), whenever (3) holds, Theorem 1 restricts the Ramsey number to two possible values. The sources we reviewed contain exact values with \(5\le d\le7\) equal to \(2(a+b)+1\) {[}7, 22, 23, 24{]}, for example \(R(B_8,B_{13})=43\) and \(R(B_9,B_{16})=51\). Those in {[}7{]} rely on the upper bounds in {[}22{]}. There are also exceptions, such as the first one in the next paragraph.
+
+\textbf{Books of very different sizes.} The values \(R(B_4,B_{10})=28\), \(R(B_3,B_{14})=32\), \(R(B_3,B_{15})=34\) and \(R(B_3,B_{19})=41\) {[}22{]} differ from \(2(a+b)+1\). In all four cases, \(d^2>2(a+b)-1\), so (b) rules out the existence of sequences of the form (1) satisfying (3).
+
+\textbf{Open problem.} The smallest unresolved case with \(d=1\) on our list is \(R(B_{75},B_{76})\). By Theorem 1, finding two sequences of length 151 of the form (1) satisfying (3) would establish that this Ramsey number is 303.
+
+\section*{Availability and disclosure}
+\addcontentsline{toc}{section}{Availability and disclosure}
+
+The Zenodo deposits listed in {[}21{]} contain the solutions for the new values and their verifiers. This article is accompanied by the Lean proofs of Theorem 1 and of the 65 values, the 65 solutions and two verifiers. The S1N search code is not included. In addition to S1N, the author used artificial intelligence assistants (Claude, OpenAI Codex and Gemini) in conducting the search, developing the proofs and preparing the manuscript. The author directed the work and takes responsibility for its content.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  C. C. Rousseau and J. Sheehan, \emph{On Ramsey numbers for books}, J. Graph Theory 2 (1978), 77--87. \href{https://doi.org/10.1002/jgt.3190020110}{doi:10.1002/jgt.3190020110}
+\item
+  S. P. Radziszowski, \emph{Small Ramsey numbers}, Electron. J. Combin., Dynamic Survey DS1.18 (2026). \href{https://doi.org/10.37236/21}{doi:10.37236/21}
+\item
+  W. J. Wesley, \emph{Lower bounds for book Ramsey numbers}, Discrete Math. 349(5) (2026), 114913. \href{https://doi.org/10.1016/j.disc.2025.114913}{doi:10.1016/j.disc.2025.114913}
+\item
+  B. Lidický, G. McKinley, F. Pfender and S. Van Overberghe, \emph{Small Ramsey numbers for books, wheels, and generalizations}, Electron. J. Combin. 32(4) (2025), P4.64. \href{https://doi.org/10.37236/13577}{doi:10.37236/13577}
+\item
+  D. Ardila, \emph{Unconditional infinite families of diagonal and off-diagonal book Ramsey numbers}, public repository (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-diag}{book-ramsey-diag: github.com/nihilist-narwhal/book-ramsey-diag}
+\item
+  D. Ardila, \emph{Sharp bounds, universal partial-spread families, and extremal dichotomies for off-diagonal book Ramsey numbers}, public repository (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-offdiag}{book-ramsey-offdiag: github.com/nihilist-narwhal/book-ramsey-offdiag}
+\item
+  A. Henriksson, \emph{Two cyclic blocks for book Ramsey numbers at gaps five and six} (2026). \href{https://doi.org/10.5281/zenodo.25566059}{doi:10.5281/\allowbreak zenodo.25566059}. See also \emph{Seven book Ramsey numbers at a difference of five pages}. \href{https://doi.org/10.5281/zenodo.25566031}{doi:10.5281/\allowbreak zenodo.25566031}
+\item
+  L. Dai and Q. Lin, \emph{Book Ramsey numbers via algebraic constructions} (2026). \href{https://arxiv.org/abs/2606.07214}{arXiv:2606.07214}
+\item
+  Truth Mines, \emph{Classify gap-four book Ramsey obstructions on 4a+9 vertices}, public repository (2026). \href{https://github.com/tomato414941/truth-mines/pull/249}{pull request 249: github.com/tomato414941/truth-mines/pull/249}
+\item
+  Laserbear, \emph{Prove upper bounds for book Ramsey numbers in Lean}, in Leaps in Bounds (2026). \href{https://github.com/daniel-munro/leaps-in-bounds/pull/589}{pull request 589: github.com/daniel-munro/leaps-in-bounds/pull/589}
+\item
+  S. Chung and W. J. Wesley, \emph{Constructions for nearly diagonal book Ramsey numbers} (2026). \href{https://arxiv.org/abs/2610.36522}{arXiv:2610.36522}
+\item
+  A. W. Goodman, \emph{On sets of acquaintances and strangers at any party}, Amer. Math. Monthly 66 (1959), 778--783. \href{https://doi.org/10.1080/00029890.1959.11989408}{doi:10.1080/00029890.1959.11989408}
+\item
+  T. D. Parsons, \emph{Ramsey graph theory}, in Selected Topics in Graph Theory, Academic Press (1978), 361--384. Cited by V. Nikiforov and C. C. Rousseau, \emph{A note on Ramsey numbers for books}, J. Graph Theory 49 (2005), 168--176. \href{https://arxiv.org/abs/math/0405175}{arXiv:math/0405175}
+\item
+  A. E. Brouwer and H. Van Maldeghem, \emph{Strongly Regular Graphs}, Cambridge University Press (2022). \href{https://doi.org/10.1017/9781009057226}{doi:10.1017/9781009057226}
+\item
+  J. H. van Lint and J. J. Seidel, \emph{Equilateral point sets in elliptic geometry}, Indag. Math. 28 (1966), 335--348. \href{https://doi.org/10.1016/S1385-7258\%2866\%2950038-5}{doi:10.1016/S1385-7258(66)50038-5}
+\item
+  L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, in Automated Deduction, CADE 28 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}
+\item
+  The mathlib Community, \emph{The Lean mathematical library}, in Proc. CPP (2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}
+\item
+  D. Turturean, \emph{Summary of new results on the Ramsey numbers for book graphs open problem}, public progress report (2026). \href{https://docs.google.com/document/d/1VinXOiMov2v-Y27GTJwoAECywv2a34MH4E8qa712zJY}{Google Docs}
+\item
+  F. Glover, \emph{Tabu search, part I}, ORSA J. Comput. 1 (1989), 190--206. \href{https://doi.org/10.1287/ijoc.1.3.190}{doi:10.1287/ijoc.1.3.190}
+\item
+  9vhwud-max, \emph{book-ramsey-certificates}, public repository (17 December 2026). \href{https://github.com/9vhwud-max/book-ramsey-certificates}{GitHub: github.com/9vhwud-max/book-ramsey-certificates}
+\item
+  J. L. Linares O., notes with the 36 values: \href{https://doi.org/10.5281/zenodo.25422277}{255, doi:10.5281/\allowbreak zenodo.25422277}, \href{https://doi.org/10.5281/zenodo.25432296}{259, doi:10.5281/\allowbreak zenodo.25432296}, \href{https://doi.org/10.5281/zenodo.25654939}{271, doi:10.5281/\allowbreak zenodo.25654939}, \href{https://doi.org/10.5281/zenodo.25673002}{291, doi:10.5281/\allowbreak zenodo.25673002}, \href{https://doi.org/10.5281/zenodo.25727746}{311, 323 and 435, doi:10.5281/\allowbreak zenodo.25727746}, \href{https://doi.org/10.5281/zenodo.25731471}{17 values with \(d=0\) and \(d=2\), doi:10.5281/\allowbreak zenodo.25731471}, \href{https://doi.org/10.5281/zenodo.25735820}{27 values with \(d=3\) and \(d=4\), doi:10.5281/\allowbreak zenodo.25735820}. Zenodo (2026). Of the last 27, 15 had already appeared in reference 25
+\item
+  C. Hamilton, \emph{Exact book and quadrilateral-book Ramsey numbers via spectral moment obstructions and formal verification} (2026). \href{https://doi.org/10.5281/zenodo.25657400}{doi:10.5281/\allowbreak zenodo.25657400}, and deposits \href{https://doi.org/10.5281/zenodo.25467818}{25467818}, \href{https://doi.org/10.5281/zenodo.25669197}{25669197}, \href{https://doi.org/10.5281/zenodo.25687384}{25687384}, \href{https://doi.org/10.5281/zenodo.25694288}{25694288} and \href{https://doi.org/10.5281/zenodo.25722362}{25722362}
+\item
+  Leaps in Bounds, public repository of verified bounds (2026). \href{https://github.com/daniel-munro/leaps-in-bounds}{GitHub: github.com/daniel-munro/leaps-in-bounds}
+\item
+  latenights054, \emph{Two book Ramsey numbers at gap five} (2026). \href{https://doi.org/10.5281/zenodo.25510270}{doi:10.5281/\allowbreak zenodo.25510270}
+\item
+  latenights054, \emph{52 book Ramsey certificates and a Hadamard criterion at gap three} (2026). \href{https://doi.org/10.5281/zenodo.25462864}{doi:10.5281/\allowbreak zenodo.25462864}
+\end{enumerate}
+
+\end{document}

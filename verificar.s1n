@@ -1,0 +1,108 @@
+# Las 65 coloraciones contra el teorema 1, en S1N-PROG. Dos cuentas separadas: (1) todas las aristas y todas las páginas, una por una;
+# (2) la condición (3) del artículo. Deben decir lo mismo en cada caso. Uso: verificar witnesses PARTE PARTES
+define exigir(valor,motivo):
+    si no valor:
+        muestra ["ERROR",motivo]
+        termina(2)
+define vector(n):
+    sea v=[]
+    para i de 1 a n:
+        agrega(v,0)
+    devuelve v
+define conjunto(linea,etiqueta,m):
+    sea v=vector(m)
+    sea ts=parte(linea," ")
+    exigir(ts[0]==etiqueta,"etiqueta")
+    para k de 1 a largo(ts)-1:
+        sea i=numero(ts[k])
+        exigir(i>=0 y i<m y v[i]==0,"residuo")
+        v[i]=1
+    devuelve v
+define giro(v,j):
+    sea m=largo(v)
+    sea c=0
+    para i de 0 a m-1:
+        c=c+v[i]*v[(i+j)%m]
+    devuelve c
+define caso(f):
+    sea ls=parte(texto_archivo(f),"\n")
+    sea pa=numero(parte(ls[0]," ")[1])
+    sea pb=numero(parte(ls[1]," ")[1])
+    sea m=pa+pb
+    sea d=pb-pa
+    sea v=2*m
+    exigir(ls[2]=="m "+texto(m) y pa>=1 y pa<=pb,"cabecera")
+    sea A=conjunto(ls[3],"A",m)
+    sea B=conjunto(ls[4],"B",m)
+    exigir(A[0]==0,"lazo")
+    sea sa=0
+    sea sb=0
+    para i de 0 a m-1:
+        exigir(A[i]==A[(m-i)%m],"A asimetrica")
+        sa=sa+A[i]
+        sb=sb+B[i]
+    exigir(sb==pa,"tamano de B")
+    # cuenta 1: el grafo entero
+    sea t=[]
+    para i de 0 a v-1:
+        sea fila=[]
+        para j de 0 a v-1:
+            sea valor=-1
+            si i!=j:
+                si i//m==j//m:
+                    valor=A[(v+j-i)%m]
+                    si i>=m:
+                        valor=1-valor
+                si no:
+                    valor=B[abs(j-i)%m]
+                    si i>j:
+                        valor=B[abs(i-j)%m]
+            agrega(fila,valor)
+        agrega(t,fila)
+    sea uniones=0
+    sea faltas=0
+    sea maximo=[0,0]
+    para i de 0 a v-1:
+        para j de i+1 a v-1:
+            sea color=t[i][j]
+            exigir(color==t[j][i] y color>=0,"arista")
+            sea paginas=0
+            para k de 0 a v-1:
+                si k!=i y k!=j y t[i][k]==color y t[j][k]==color:
+                    paginas=paginas+1
+            uniones=uniones+1
+            si paginas>maximo[color]:
+                maximo[color]=paginas
+            sea tope=pb-1
+            si color==1:
+                tope=pa-1
+            si paginas>tope:
+                faltas=faltas+1
+    exigir(uniones==m*(v-1),"numero de uniones")
+    # cuenta 2: la regla
+    sea r=2*sa-m+1
+    sea P=vector(m)
+    sea Q=vector(m)
+    para i de 0 a m-1:
+        P[i]=2*A[i]-1
+        Q[i]=2*B[i]-1
+    P[0]=r
+    sea rompe=0
+    sea suma=0
+    para j de 1 a m-1:
+        sea c=giro(P,j)+giro(Q,j)
+        exigir(c%4==0,"multiplo de cuatro")
+        suma=suma+c
+        si c>0:
+            rompe=rompe+1
+    exigir(-suma==2*(pa+pb)-1-d*d-3*r*r,"presupuesto")
+    exigir((faltas==0)==(rompe==0),"la regla y el recuento no coinciden")
+    # cada distancia rota da 2m uniones con falta (m por círculo), contadas dos veces por j y -j
+    muestra escribe_json_orden({"a":pa,"b":pb,"d":d,"valor":2*(pa+pb)+1,"puntos":v,"A":sa,"r":r,"margen":(-suma)//4,"uniones":uniones,"rojo":maximo[1],"azul":maximo[0],"faltas":faltas,"rotas":rompe})
+sea base=argumento(0)
+sea parte_k=numero(argumento(1))
+sea partes=numero(argumento(2))
+sea lista=parte(texto_archivo(base+"/indice.txt"),"\n")
+para i de 0 a largo(lista)-1:
+    si lista[i]!="" y i%partes==parte_k:
+        caso(base+"/"+lista[i])
