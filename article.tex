@@ -14,12 +14,12 @@
 {\LARGE\bfseries A unified criterion for book Ramsey numbers and 36 new values\par}\vspace{9pt}
 {\large Juan Luis Linares O.}\\[2pt]
 {\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
-28 December 2026
+Version 2, 28 December 2026
 \end{center}
 \subsection*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
 
-A book \(B_k\) is the union of \(k\) triangles sharing an edge. For integers \(1\le a\le b\), we associate two sequences of length \(a+b\) with each coloring in our two-block construction. We prove that if the sum of their periodic autocorrelations is nonpositive at every nonzero shift, then \(2(a+b)+1\le R(B_a,B_b)\le2(a+b)+2\). For \(b-a\le4\), the same inequality yields \(R(B_a,B_b)=2(a+b)+1\) under explicit arithmetic conditions on \(b\). The inequality also implies \((b-a)^2+3r^2\le2(a+b)-1\), where \(r\) is the entry at index zero of the first sequence. This in turn yields the upper bound. Using S1N, an artificial intelligence system for optimization created by the author, we found such sequences for 65 pairs \((a,b)\) with Ramsey numbers ranging from 41 to 435. For 36 of these pairs, which the author first announced in earlier notes, we found no prior published determination of the Ramsey number. We formally verified the theorem and all 65 cases in Lean 4.
+A book \(B_k\) is the union of \(k\) triangles sharing an edge. For integers \(1\le a\le b\), we associate two sequences of length \(a+b\) with each coloring in our two-block construction. We prove that if the sum of their periodic autocorrelations is nonpositive at every nonzero shift, then \(2(a+b)+1\le R(B_a,B_b)\le2(a+b)+2\). For \(b-a\le4\), the same inequality yields \(R(B_a,B_b)=2(a+b)+1\) under explicit arithmetic conditions on \(b\). The inequality also implies \((b-a)^2+3r^2\le2(a+b)-1\), where \(r\) is the entry at index zero of the first sequence. This in turn yields the upper bound. Using S1N, an artificial intelligence system for optimization created by the author, we found such sequences for 65 pairs \((a,b)\) with Ramsey numbers ranging from 41 to 435. For 36 of these pairs, which the author first announced in earlier notes, we found no prior published determination of the Ramsey number, and no infinite family known to us yields any of these values. Together with previously published values, four of the new ones give \(R(B_{n-1},B_n)=4n-1\) for all \(2\le n\le75\). We formally verified the theorem and all 65 cases in Lean 4.
 
 \textbf{Keywords:} Ramsey numbers, book graphs, periodic autocorrelation, circulant graphs, optimization, artificial intelligence, formal verification.
 
@@ -29,9 +29,13 @@ The Ramsey number \(R(B_a,B_b)\) is the least \(N\) such that every red-blue col
 
 Some of the best known lower bounds for nearly diagonal book Ramsey numbers come from block-circulant graphs with two blocks {[}3, 4{]}. When the two diagonal blocks represent complementary graphs, the condition that the coloring avoid both forbidden books reduces to an autocorrelation inequality {[}5, Lemma 1; 6, Lemma 1; 7, Section 2{]}. We express this inequality in terms of two sequences and a distinguished entry \(r\) for arbitrary \(b-a\). A single theorem then yields both bounds and, under additional hypotheses, the exact value.
 
-Theorem 1 draws in part on previously known results, namely the two-block criterion, the general upper bound and the sharp upper bounds in Table 1. We cite each result where it is used. Part (a) was previously proved for an infinite family: \(a+b=q^2\), where \(q\) is a prime power, \(q\equiv3\pmod4\), and \(b-a\) is odd with \(1\le b-a\le q\) {[}6, Theorem 4{]}. In the special case \(d=b-a=2\), \(b\) even and \(r=-1\), Ardila had already published an equivalent condition on two sequences, as well as an equivalent expression for the slack of Section 5.1 {[}6, Theorem 5 and its proof{]}. For arbitrary differences, we found no published statement of inequality (b), of the fact that (b) always implies the hypothesis of the upper bound, or of the combined result. Inequality (b) follows in a few lines from known identities. Our main contribution is the determination of 36 exact book Ramsey numbers for which we found no published determination predating our notes.
+For books of consecutive sizes, Rousseau and Sheehan proved \(R(B_{n-1},B_n)\le4n-1\) {[}1{]}, and Wesley conjectured that equality always holds {[}3{]}. Lidický, McKinley, Pfender and Van Overberghe established it for \(n\le21\) {[}4{]}. Wesley independently obtained it for \(n\le20\) and for an infinite family {[}3{]}. Turturean gave constructions for all \(n\le56\) {[}18{]} and Aybar for all \(n\le34\) {[}26{]}; Bhattacharjee gave constructions for \(n=58\) and \(n=67\) {[}28{]}. Chung, Du and Wesley also gave one for \(n=67\) and announced several infinite families {[}29{]}; Chung and Wesley subsequently proved the results for those families {[}11{]}. Ardila {[}27{]} and Li {[}30{]} settled \(n=103\) and \(n=183\). Appendix A of {[}11{]} and Wesley\textquotesingle s online table {[}36{]} list the sources of the known values with \(n\le200\). Our seven cases of this type, \(n=64\), 65, 68, 73, 78, 81 and 109, were listed as open in version 1 of that appendix. For other differences between the two books, there are constructions and values in {[}5, 6, 7, 8, 20, 25{]}.
 
-Section 2 fixes the notation, Section 3 states the theorem and Section 4 proves it. Sections 5 and 6 describe the search and the 65 values. Section 7 discusses the limitations of the method.
+Theorem 1 draws in part on previously known results, namely the two-block criterion, the general upper bound and the sharp upper bounds in Table 1. We cite each result where it is used. Part (a) was previously proved for an infinite family: \(a+b=q^2\), where \(q\) is a prime power, \(q\equiv3\pmod4\), and \(b-a\) is odd with \(1\le b-a\le q\) {[}6, Theorem 4{]}. In the special case \(d=b-a=2\), \(b\) even and \(r=-1\), Ardila had already published an equivalent condition on two sequences, as well as an equivalent expression for the slack of Section 5.1 {[}6, Theorem 5 and its proof{]}. For arbitrary differences, we found no published statement of inequality (b), of the fact that (b) always implies the hypothesis of the upper bound, or of the combined result. Inequality (b) follows in a few lines from known identities. Our main contribution is the determination of 36 exact book Ramsey numbers for which we found no published determination predating our notes. Section 6 compares these values, family by family, with the known infinite constructions and finds none that yields them.
+
+\textbf{What S1N is.} We searched for the sequences using S1N, an artificial intelligence system for optimization created by the author. S1N is a collection of programs that search for solutions using rules and heuristics, and it has its own programming language, S1N-PROG. It is not a language model, and no machine learning was used in this search. In some searches it first selects the graph on one block and then searches for the edges between the two blocks; in others it searches for everything at once. The proofs do not depend on S1N, since every new value can be checked from the sets printed in the appendix.
+
+Section 2 fixes the notation, Section 3 states the theorem and Section 4 proves it. Section 5 describes the search, and Section 6 presents the 65 values and their relation to the known families. Section 7 compares the search with other methods, and Section 8 discusses the limitations. The appendix lists the 36 new solutions.
 
 \section{Definitions}
 
@@ -44,6 +48,8 @@ Let \(a\) and \(b\) be integers satisfying \(1\le a\le b\), and set \(m=a+b\) an
 \textbf{Periodic autocorrelation.} For \(F:\mathbb Z_m\to\mathbb Z\), \[C_F(j)=\sum_{i\in\mathbb Z_m}F(i)\,F(i+j).\tag{2}\]
 
 \fuente{Source: standard definition; used for book Ramsey numbers in {[}5, Section 3{]}.}
+
+\textbf{Circulant graphs.} A graph on \(m\) vertices is circulant if its vertices can be labeled by \(\mathbb Z_m\) so that \(i\) and \(k\) are adjacent exactly when \(k-i\) lies in a fixed symmetric set that does not contain 0. With this labeling, each row of the adjacency matrix is the previous row shifted cyclically by one place. A graph on \(2m\) vertices is block-circulant with two blocks if its vertices can be labeled \(x_i\) and \(y_i\), with \(i\in\mathbb Z_m\), so that its adjacency matrix consists of four circulant blocks of size \(m\) {[}3{]}. Each half then induces a circulant graph, and whether \(x_i\) and \(y_k\) are adjacent depends only on \(k-i\). The red graph below is of this type, and its two halves are complementary.
 
 \textbf{The coloring.} Take two disjoint copies of \(\mathbb Z_m\) with vertices denoted by \(x_i\) and \(y_i\), respectively. The edge \(x_ix_k\) is red if \(k-i\in A\); the edge \(y_iy_k\) is red if \(k-i\notin A\); the edge \(x_iy_k\) is red if \(k-i\in B\). All other edges are blue. The graph has \(2(a+b)\) vertices.
 
@@ -217,7 +223,7 @@ For these three values of \(d\), \(d(d^2+1)\) is 2, 10 and 68, so only \(b=1\), 
 
 \section{Searching for the sequences}
 
-By Theorem 1, it suffices to find admissible sets \(A\) and \(B\) satisfying (3) to establish the lower bound. For example, although there are \(2^{93961}\) red-blue edge colorings of the complete graph on 434 vertices, it suffices to find two sequences of the form (1) of length 217 satisfying 108 inequalities. We conducted the search using S1N, an artificial intelligence system for optimization created by the author. S1N selects the sets \(A\) by a spectral criterion and searches for \(B\) by swaps, keeping a memory of recent moves. The resulting colorings are verified independently in Lean 4.
+By Theorem 1, it suffices to find admissible sets \(A\) and \(B\) satisfying (3) to establish the lower bound. For example, although there are \(2^{93961}\) red-blue edge colorings of the complete graph on 434 vertices, it suffices to find two sequences of the form (1) of length 217 satisfying 108 inequalities. We conducted the search using S1N, which selects the sets \(A\) and searches for \(B\) by swaps. The resulting colorings are verified independently in Lean 4.
 
 \textbf{5.1. Slack.} For any vertex \(x\), let \(U\) be the sum of the edge slacks \(p_{\max}-p(xy)\) over the other vertices \(y\) of its block. From (6) and (7), \[U=\frac{2(a+b)-1-d^2-3r^2}4.\tag{12}\]
 
@@ -233,20 +239,36 @@ For \(d=1\) and \(U>0\), when no additional symmetry is imposed, the sets \(A\) 
 
 \fuente{Source: this work. Formula (14) is empirical. We estimated the coefficient 0.20 by sampling at \(m=103\) and \(m=105\) and have no theoretical derivation of its value.}
 
+The values 255, 259, 271 and 291 were found before (14) was available, with earlier rules. The searches for 311, 323 and 435 used sets with symmetry, to which (14) does not apply.
+
 In a test on 194, 198 and 202 vertices, sizes not used for calibration, each group had 24 sets \(A\) per size and 100 searches per set. We counted distinct solutions for each \(A\), up to translation and reflection of \(B\). The totals were 193 with (14), 149 with our previous rule and 33 at random. The groups could share sets \(A\), and almost all of the advantage over the previous rule comes from the case of 194 vertices.
 
-\textbf{5.3. Searching for \(B\).} With \(A\) fixed, we initialize \(B\) at random and use tabu search {[}19{]} to exchange elements of \(B\) with elements of its complement, maintaining a tabu list and stopping once (3) holds. For small instances, we vary both sets. In some cases, we impose a symmetry: a unit \(u\ne1\) in \(\mathbb Z_m\) such that \(uA=A\) and \(uB\) is a translate of \(B\). Of the 65 solutions \((A,B)\) found, 25 have such a symmetry and 40 do not.
+\textbf{5.3. Searching for \(B\).} Let \(u_j\) be the slack \(p_{\max}-p(xy)\) for two vertices in the same block whose indices differ by \(j\). We measure a set \(B\) by \[E=\sum_{j=1}^{\lfloor m/2\rfloor}\max(0,-u_j),\qquad S=\sum_{j=1}^{\lfloor m/2\rfloor}u_j^2,\qquad u_j=-\frac{C_P(j)+C_Q(j)}4.\tag{15}\]
+
+\fuente{Source: this work, from (6). Condition (3) is equivalent to \(E=0\).}
+
+We start from a random \(B\) and swap an element of \(B\) with an element outside it until \(E=0\). Without symmetry there are \(ab\) possible swaps, and each one recolors \(2m\) edges between the blocks; with symmetry, whole orbits are swapped. We used two ways of moving.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tabu search} {[}19{]}, with \(A\) fixed. At each step, all allowed swaps are evaluated and the best one is made. Recently exchanged elements are excluded for some time. This found 255, 259, 271 and 291, with a score that favors decreasing \(E\) and \(S\) and carries weights for the shifts. It also solved the three remaining cases with \(d=3\), namely 159, 167 and 175.
+\item
+  \textbf{Random swaps.} A swap is proposed and accepted or rejected by the Metropolis rule {[}33{]}, at a fixed temperature. This found all the others. For \(d=1\) the set \(A\) is fixed; for the other differences both sets move.
+\end{itemize}
+
+In some cases, we impose a symmetry: a unit \(g\ne1\) in \(\mathbb Z_m\) such that \(gA=A\) and \(gB\) is a translate of \(B\). Of the 65 solutions \((A,B)\) found, 25 have such a symmetry and 40 do not.
 
 \textbf{5.4. Remarks on the search.} The following observations are empirical and concern only the instance sizes tested.
 
 \begin{itemize}
 \tightlist
 \item
-  A small total excess over (3) did not indicate greater proximity to the known solutions.
+  A small value of \(E\) did not indicate greater proximity to the known solutions.
 \item
   For two choices of \(A\) on 174 vertices, a search accepting only improving swaps, with a memory of visited states, found approximately 5\% to 10\% as many solutions per million states evaluated as the full search did.
 \item
-  After a search using random swaps failed, we solved the last three cases with \(d=3\) in seconds by evaluating all possible swaps at each step.
+  After a search using random swaps failed, we solved the three remaining cases with \(d=3\) in seconds by evaluating all possible swaps at each step.
 \end{itemize}
 
 \section{Results}
@@ -367,14 +389,98 @@ Cases
 
 All 29 marked values appear in {[}25{]}, dated 20 December 2026; 14 of them had already appeared in {[}20{]}, dated 17 December. Our search found them later and independently. For the remaining 36 pairs, which give 34 distinct numbers, we found no published determination predating our announcements in {[}21{]}. Our pair-by-pair review of the literature, conducted through 28 December 2026, included {[}2, 5, 6, 7, 20, 22, 23, 25{]}.
 
-\textbf{Prediction recorded in advance.} For \(d=3\) and \(d=4\) we selected 41 cases of Table 1 with \(12\le b\le45\) for which the sources reviewed up to then gave no value. Before searching, we predicted that solutions would be found for at least 70\% of the 27 cases with \(b\le34\), and we required every solution to pass two independent checks. The first pass yielded solutions for 23 of them (85\%). We later learned of {[}20{]} and {[}25{]}, where all 27 values had already been published, so this test measures the method and contributes no new values. With additional time, and with symmetry in some cases, we found solutions for all 41. For 12 of the 14 cases with \(b\ge35\) we found no prior publication.
+\textbf{The known families.} A conference graph on \(v\) vertices is a strongly regular graph with parameters \(\big(v,\frac{v-1}2,\frac{v-5}4,\frac{v-1}4\big)\). For it to exist, \(v\) must be of the form \(4k+1\) and a sum of two squares {[}15{]}. Table 3 compares our 36 pairs with the families of constructions that we found published through 28 December 2026. The family of {[}27{]} has not been proved to be infinite.
 
-\textbf{Table 3. Verification of the 65 cases}
+\textbf{Table 3. The known families and the 36 pairs}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.06}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.36}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.38}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What the family requires
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What happens in our cases
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & {[}1; 37{]} & a conference graph on \(4b+1\) vertices; the value is then \(4b+2\) & none exists: no \(4b+1\) is a sum of two squares \\
+0 & {[}8, Theorem 1.1{]} & a conference graph on \(b\) or \(2b-1\) vertices & no \(b\) or \(2b-1\) meets both necessary conditions \\
+0 & {[}5{]} & \(b\) odd and \(2b+1\) a prime power \(\equiv3\pmod8\) & only \(b=35\) is odd, and \(71\equiv7\pmod8\) \\
+0 & {[}5{]} & \(b=2q\), with \(q\) odd and a symmetric-skew Legendre pair of order \(q\) & only \(62=2\cdot31\) has this form, and no such pair of order 31 exists \\
+0 & {[}5; 6, Theorem 5{]} & \(b=2q\), with \(q=x^2+4\equiv5\pmod8\) a prime power; or \(b=s^2\), with \(s\equiv3\pmod4\) a prime power & none \\
+1 & {[}3{]} & \(2b-1\) a prime power \(\equiv1\pmod4\) & \(127\equiv3\pmod4\); the other six are not prime powers \\
+1 & {[}11, Theorem 2{]} & a conference graph on \(2b-1\) vertices & only 145 meets the necessary conditions, and we know of no such graph \\
+1 & {[}11, Theorem 3{]} & a conference graph on \(b-1\) vertices & none meets the necessary conditions \\
+1 & {[}11, Theorem 4{]} & \(2b-1\) a prime power \(\equiv3\pmod8\) & \(127\equiv7\pmod8\); the others are not prime powers \\
+1 & {[}11, Theorem 5{]} & \(2b-1=\frac{t(t-1)}2\), with \(t\ge7\) a prime power \(\equiv3\pmod4\) & \(16b-7\) would have to be a square, and it is not \\
+1 & {[}18, 26{]}, based on {[}31{]} & \(4b-1\) a prime power \(\equiv3\pmod8\) & \(271\) and \(311\) are \(\equiv7\pmod8\); the others are not prime powers \\
+1 & {[}18{]} & \(2b-1=u^4\) or \(9u^4\) & none \\
+1 & {[}27{]} & \(2b-1=5q\), with \(q\equiv1\pmod8\) a prime power and \(\lvert x\pm y\rvert\in\{1,3\}\) for some sign, where \(q=x^2+4y^2\) is the Dickson representation, with \(x\equiv1\pmod4\) & 135, 145 and 155 give \(q=27\), 29 and 31; the others are not multiples of 5 \\
+1, 3 & {[}6, Theorems 3 and 4{]} & \(a+b=q^2\), with \(q\equiv3\pmod4\) a prime power and \(d\le q\); or \(d=3\) and \(a+b=3^{2k}\) & no sum \(a+b\) is a square \\
+2 & {[}5; 6, Theorem 4; 8{]} & all those we found give \(b\) odd & our eleven values of \(b\) are even \\
+3 & {[}5, Theorem 1{]} & a symmetric Hadamard matrix of order \(4(b-1)\) with constant diagonal; the value is then \(4b-4\) & none exists: no \(b-1\) is a square \\
+4 & none & we found no family with \(d=4\) & \\
+\end{longtable}
+}
+
+For 29 of the 36 pairs, an arithmetic condition of each family with the same difference fails. For the five pairs with \(d=4\) we found no family to compare with. The other two need a further argument. Obtaining \(R(B_{62},B_{62})=249\) by the construction of {[}5, Theorem 3{]} would require a Legendre pair of order 31 as in the table; an exhaustive search found none. Obtaining \(R(B_{72},B_{73})=291\) by that of {[}11, Theorem 2{]} would require a conference graph on 145 vertices. That order meets both necessary conditions, and we do not know whether the graph exists. Our colorings prove both values without these constructions.
+
+Even if it did, our coloring would be a different one. In the construction of Theorem 2 of {[}11{]}, every edge has either the maximum number of pages allowed or one fewer {[}11, Lemma 7{]}. Each of our seven colorings with \(d=1\) has edges with at least two pages fewer than the maximum. Hence none of them is isomorphic to a coloring from that construction.
+
+\textbf{Complete ranges.} Together with the values already published, the new ones close ranges without gaps.
+
+\textbf{Table 4. Ranges in which all values are known}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.04}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.24}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.22}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Range
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R(B_a,B_b)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Our \(b\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sources of the others
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & all \(b\) from 2 to 75 & \(4b-1\) & 64, 65, 68, 73 & {[}11, Appendix A; 36{]} \\
+2 & all even \(b\) from 22 to 40 & \(4b-3\) & 32, 34, 36, 38, 40 & {[}6, Theorem 5{]} \\
+3 & all \(b\) from 12 to 45 & \(4b-4\) if \(b=17\), 26 or 37; \(4b-5\) otherwise & 35, 39, 40, 41, 43, 44, 45 & {[}5, Theorem 1; 6, Theorem 3; 20; 25{]} \\
+4 & all \(b\) from 11 to 36 and even \(b\) from 38 to 44 & \(4b-7\) & 36, 38, 40, 42, 44 & {[}20, 25{]} \\
+\end{longtable}
+}
+
+In particular, the conjecture \(R(B_{n-1},B_n)=4n-1\) is verified for all \(2\le n\le75\). These ranges are finite, and no infinite family follows from them.
+
+\textbf{Prediction recorded in advance.} For \(d=3\) and \(d=4\) we selected 41 cases of Table 1 with \(12\le b\le45\) for which the sources reviewed up to then gave no value. Before searching, we predicted that solutions would be found for at least 70\% of the 27 cases with \(b\le34\), and we required every solution to pass two independent checks. The first pass yielded solutions for 23 of them (85\%). We later learned of {[}20{]} and {[}25{]}, where all 27 values had already been published, so this test measures the method and contributes no new values. With additional time, and with symmetry in some cases, we found solutions for all 41. For 12 of the 14 cases with \(b\ge35\) we found no prior publication.
+
+\textbf{Table 5. Verification of the 65 cases}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.62}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.38}}@{}}
 \toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 Test
@@ -393,9 +499,62 @@ All 65 solutions with one element of \(B\) deliberately replaced in each & all 6
 \end{longtable}
 }
 
+\section{Search records and comparison}
+
+\textbf{7.1. Records.} Table 6 describes four runs in which a solution appeared, through the end of the batch that contained it and with all the sets \(A\) tried in the run.
+
+\textbf{Table 6. Runs that produced four of the values}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+& 255 & 259 & 271 & 291 \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Starts & 111,360 & 2,893,968 & 2,705,353 & 76,669,199 \\
+Time & 83.8 s & 4,673 s & 623 s & 11,863 s \\
+Graphics card & NVIDIA L4 & NVIDIA L4 & NVIDIA L4 & NVIDIA A100 \\
+\end{longtable}
+}
+
+Earlier unsuccessful runs, tuning and the choice of the sets \(A\) are not counted, so these times do not estimate the cost of a case. For 271, an earlier search with 7,920 starts only reached \(E=3\). For 291, another with 71,047,680 starts only reached \(E=1\). Failing to find a solution does not prove that none exists. The cases 311, 323 and 435 were searched on a single computer with an Apple M5 Pro chip, with symmetries of order 2, 2 and 3.
+
+\textbf{7.2. Comparison with other methods.} We compared the tabu search of S1N with simulated annealing {[}32{]} on \(B\), in eight cases with \(d=1\) that other authors had already settled. The annealing follows the second stage of Turturean\textquotesingle s search {[}18{]}, but the program is our own. The result describes S1N and is not an assessment of the earlier work. Both programs received the same two sets \(A\) per size, chosen with S1N. Each made twelve runs per size on one core of the same processor. In total, each had about 120 seconds per size up to \(b=37\) and about 540 from \(b=40\) on. The sizes, times and measures were fixed in writing before the runs.
+
+\textbf{Table 7. Solutions per core-minute, with \(A\) fixed}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\(b\) & S1N & Annealing & Ratio & Evaluations \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+24 & 343,617 & 82,577 & 4.16 & 0.69 \\
+29 & 259,753 & 14,937 & 17.4 & 3.28 \\
+32 & 50,515 & 1,573 & 32.1 & 5.01 \\
+37 & 5,900 & 166 & 35.4 & 7.78 \\
+40 & 757 & 17.8 & 42.6 & 7.72 \\
+44 & 34.4 & 0.33 & 103 & 16.2 \\
+45 & 78.6 & 0.56 & 141 & 24.6 \\
+48 & 2.11 & 0 & undefined & undefined \\
+\end{longtable}
+}
+
+The Ratio column is the number of solutions per minute found by S1N divided by the number found by annealing. The Evaluations column is the number of swaps evaluated per solution by annealing divided by the number evaluated by S1N. Solutions may be repeated. For \(b=44\) and \(b=45\) annealing found only three and five solutions, so those ratios are rough.
+
+Two other methods have a different task, since they must also find \(A\). Our version of Aybar\textquotesingle s joint annealing {[}26{]} found 1,335, 153, 2 and 0 solutions for \(b=24\), 29, 32 and 37, in 120 seconds per size. Integer programming, which Wesley used with a different solver {[}3{]}, was tested with Exact {[}34{]}, which is based on {[}35{]}. It found a solution in all six attempts with \(b=12\) and in all six with \(b=16\), and in none of the six with \(b=20\) or the six with \(b=24\), with a time limit of 60 seconds per attempt.
+
+The comparison has limits. Our two versions of annealing had only minutes of tuning and use ordinary C; S1N had been tuned for weeks and uses processor-specific instructions. The time to prepare the sets \(A\), about 2 seconds per size, was not counted. The sets \(A\) were chosen with S1N, which may favor it, and there were only two per size. All the cases are smaller than the new ones with \(d=1\), so the ratios cannot be extrapolated. Counting other variants of S1N, there were 408 runs, of which 283 found a solution. A separate checker rebuilt the complete coloring of one solution from each of these 283 runs and accepted them all.
+
 \section{Discussion}
 
 \textbf{Existence.} Theorem 1 does not claim that sequences satisfying (3) exist for every pair. An exhaustive enumeration for \(3\le a+b\le27\) identified 68 pairs for which \(U\ge0\) for some admissible \(r\). Of these, 57 admit a solution to (3). For \(d=1\) it is conjectured that \(R(B_{n-1},B_n)=4n-1\) for all \(n\ge2\) {[}2, 5.3(h){]}.
+
+\textbf{Infinite families.} We recognized no common rule in the 36 new solutions. We also searched for highly symmetric solutions with \(d=1\) for the 50 values of \(n\le200\) that remain open. The search covered 4,133 families of symmetries, with groups of up to three generators, at most 31 orbits per set and fewer than \(2^{28}\) combinations per list, and no solution appeared. For 17 of these values we found no admissible family within these limits. This does not rule out solutions with less symmetry, such as those for 311, 323 and 435. For \(d=2\), the product of two fixed factors with the Seidel matrix of a conference graph gives infinite families with \(b\) odd. With \(b\) even, each pair of factors gives at most finitely many cases {[}21, note on the 17 values{]}. Finding an infinite family that contains any of these cases remains open.
 
 \textbf{Larger differences.} For \(d\ge5\), whenever (3) holds, Theorem 1 restricts the Ramsey number to two possible values. The sources we reviewed contain exact values with \(5\le d\le7\) equal to \(2(a+b)+1\) {[}7, 22, 23, 24{]}, for example \(R(B_8,B_{13})=43\) and \(R(B_9,B_{16})=51\). Those in {[}7{]} rely on the upper bounds in {[}22{]}. There are also exceptions, such as the first one in the next paragraph.
 
@@ -403,10 +562,81 @@ All 65 solutions with one element of \(B\) deliberately replaced in each & all 6
 
 \textbf{Open problem.} The smallest unresolved case with \(d=1\) on our list is \(R(B_{75},B_{76})\). By Theorem 1, finding two sequences of length 151 of the form (1) satisfying (3) would establish that this Ramsey number is 303.
 
-\section*{Availability and disclosure}
-\addcontentsline{toc}{section}{Availability and disclosure}
+\section*{Availability, disclosure and acknowledgments}
+\addcontentsline{toc}{section}{Availability, disclosure and acknowledgments}
 
-The Zenodo deposits listed in {[}21{]} contain the solutions for the new values and their verifiers. This article is accompanied by the Lean proofs of Theorem 1 and of the 65 values, the 65 solutions and two verifiers. The S1N search code is not included. In addition to S1N, the author used artificial intelligence assistants (Claude, OpenAI Codex and Gemini) in conducting the search, developing the proofs and preparing the manuscript. The author directed the work and takes responsibility for its content.
+The Lean proofs of Theorem 1 and of the 65 values, the 65 solutions and two verifiers are in a single deposit, \href{https://doi.org/10.5281/zenodo.25735838}{10.5281/zenodo.25735838}, which always leads to the latest version. The file ANNEX.txt gives the 36 new cases one by one: the sets, the largest number of pages of each color, the slacks \(u_j\) of (15) and the source of the upper bound. The deposits listed in {[}21{]} contain the original announcements. This is version 2: it adds to the first the definitions of circulant graphs, the comparison with the known families, the complete ranges, Section 7 and the printed solutions. The S1N search code is not included, so the solutions can be verified but the search runs cannot be reproduced exactly. In addition to S1N, the author used artificial intelligence assistants (Claude, OpenAI Codex and Gemini) in conducting the search, developing the proofs and preparing the manuscript. The author directed the work and takes responsibility for its content.
+
+I am grateful to William J. Wesley for checking the constructions for 255 and 259 and for helpful guidance, which included the suggestions to bring the cases together in a single paper, to add mathematical context and to compare S1N with other methods. I also thank the authors of the earlier constructions and searches cited here, on which this work builds.
+
+\section{Appendix. The 36 new solutions}
+
+Each hexadecimal digit stands for four consecutive positions, read from left to right, and a 1 means that the position belongs to the set. For \(A\) the positions are \(j=1,\dots,\lfloor m/2\rfloor\), and the rest follows from \(A=-A\). For \(B\) they are \(j=0,\dots,m-1\). Here \(m=a+b=2b-d\). The last digit is padded with zeros. In Figure 1, for example, \(A=\{1,4\}\) is written \texttt{8} and \(B=\{0\}\) is written \texttt{80}.
+
+\textbf{Table 8. The sets \(A\) and \(B\) for the 36 new values}
+
+{\def\LTcaptype{none} % do not increment counter
+{\fontsize{7.5}{9.5}\selectfont\setlength{\tabcolsep}{4pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.04}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.05}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.07}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.27}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.57}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(b\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(A\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(B\)
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 32 & 129 & \texttt{17073ba5} & \texttt{25d9f7866504d6d2} \\
+0 & 35 & 141 & \texttt{19295df30} & \texttt{f87c4cb419c2d32aac} \\
+0 & 40 & 161 & \texttt{64155a7ec3} & \texttt{09975e84ee42d9db29c3} \\
+0 & 44 & 177 & \texttt{ac42c9e37e1} & \texttt{6722858719afb67595604f} \\
+0 & 52 & 209 & \texttt{f1d6476bb0243} & \texttt{e9dde4e94cabc13165e54f4016} \\
+0 & 62 & 249 & \texttt{ac9f86d4065a9c74} & \texttt{ccc41bc18b950290e5ed30537d93f7b} \\
+1 & 64 & 255 & \texttt{d87d2ced670224e8} & \texttt{a3b665fb518a0ceb0078baa3dee214c6} \\
+1 & 65 & 259 & \texttt{2d6986572747f8a2} & \texttt{472d90d7fc6e78f7c06111915b3740d28} \\
+1 & 68 & 271 & \texttt{c03949abd075fcd18} & \texttt{923c27739551389c1c75c925b295b7f432} \\
+1 & 73 & 291 & \texttt{858217f136cee5596a} & \texttt{e0ea3ac9253471e3ffcd40664e774a21cf410} \\
+1 & 78 & 311 & \texttt{ff851e90a4dc8b88e2b0} & \texttt{f96eaf3a5fb20c223d7c910f244e233570d252c} \\
+1 & 81 & 323 & \texttt{f3cf9514d8b814af489a} & \texttt{34a4dfd209197f1d4612601fca9e8ee3dc26e3198} \\
+1 & 109 & 435 & \texttt{579fd9306d5cf0a8e4087c2791d} & \texttt{73daaa4b1487ea76e691dcad11239a3b7ed97ad1053d613908b6090} \\
+2 & 32 & 125 & \texttt{a6f6e018} & \texttt{ae41934af1ad8788} \\
+2 & 34 & 133 & \texttt{45e24acf0} & \texttt{f20be2938488f77a0} \\
+2 & 36 & 141 & \texttt{a9dec90b0} & \texttt{50cf68384b87bb231c} \\
+2 & 38 & 149 & \texttt{e7a45da180} & \texttt{1d56165f60c856227bc} \\
+2 & 40 & 157 & \texttt{3e6d65421c} & \texttt{c4130353dfa8666d86ac} \\
+2 & 44 & 173 & \texttt{8243f46bcb8} & \texttt{05d6332615a6bb01ab7ccc} \\
+2 & 46 & 181 & \texttt{50fcde892e40} & \texttt{8b0803ba9c5bba39ce5cb48} \\
+2 & 50 & 197 & \texttt{2cef43b441cb0} & \texttt{622c4d14de05853ebd73f3508} \\
+2 & 58 & 229 & \texttt{5c5de2bd625b080} & \texttt{711e2750c18fc84c549edfb6249b4} \\
+2 & 62 & 245 & \texttt{03612fd58c37cba0} & \texttt{79c2257acad91d5998c1c5952743d94} \\
+2 & 68 & 269 & \texttt{eee0174b0b16e8738} & \texttt{0614c542b285bfcb284d36dcdcde91785c} \\
+3 & 35 & 135 & \texttt{70135f4a8} & \texttt{02f31d33156cfa24c} \\
+3 & 39 & 151 & \texttt{0eb63d1390} & \texttt{852e39d9fa28b790a24} \\
+3 & 40 & 155 & \texttt{6b14587f44} & \texttt{c99d8bcb2d8c202a1bf0} \\
+3 & 41 & 159 & \texttt{05b6558cf8} & \texttt{3ec58d02b297c7915c8c} \\
+3 & 43 & 167 & \texttt{374a22939f0} & \texttt{0b5e0f3116dee2d0ee888} \\
+3 & 44 & 171 & \texttt{456e418bc7c} & \texttt{a4a24c07b59633e34d52e8} \\
+3 & 45 & 175 & \texttt{a760f389236} & \texttt{c147eb6ae09ecfc9942414} \\
+4 & 36 & 137 & \texttt{6f9606354} & \texttt{940d8244f5de89ca7} \\
+4 & 38 & 145 & \texttt{eb4999e05} & \texttt{868e365e502e015ef5} \\
+4 & 40 & 153 & \texttt{ac41c966f4} & \texttt{b756527781a08c7c21d} \\
+4 & 42 & 161 & \texttt{64435deb07} & \texttt{f061a456d0a8896ecf1b} \\
+4 & 44 & 169 & \texttt{21b82f6b354} & \texttt{bbc8869c980be678e0b45} \\
+\end{longtable}}
+}
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
@@ -464,6 +694,30 @@ The Zenodo deposits listed in {[}21{]} contain the solutions for the new values 
   latenights054, \emph{Two book Ramsey numbers at gap five} (2026). \href{https://doi.org/10.5281/zenodo.25510270}{doi:10.5281/\allowbreak zenodo.25510270}
 \item
   latenights054, \emph{52 book Ramsey certificates and a Hadamard criterion at gap three} (2026). \href{https://doi.org/10.5281/zenodo.25462864}{doi:10.5281/\allowbreak zenodo.25462864}
+\item
+  B. Aybar, \emph{New results on book Ramsey numbers \(R(B_{n-1},B_n)\)}, public repository (2026). \href{https://github.com/baybar1507/book-ramsey-numbers}{book-ramsey-numbers: github.com/baybar1507/book-ramsey-numbers}
+\item
+  D. Ardila, \emph{Quartic-coset constructions for composite nearly diagonal book Ramsey numbers}, public repository (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-5q}{book-ramsey-5q: github.com/nihilist-narwhal/book-ramsey-5q}
+\item
+  D. Bhattacharjee, \emph{Book Ramsey numbers \(R(B_{57},B_{58})=231\) and \(R(B_{66},B_{67})=267\): data, checks, search and Lean 4 proofs} (2026). \href{https://doi.org/10.5281/zenodo.23393415}{doi:10.5281/\allowbreak zenodo.23393415}
+\item
+  S. Chung, W. Du and W. J. Wesley, \emph{Autonomous mathematical discovery in an open-world multi-agent environment} (2026). \href{https://arxiv.org/abs/2608.23691}{arXiv:2608.23691}
+\item
+  V. Li, \emph{Two exact book Ramsey numbers}, public repository (2026). \href{https://github.com/VictorLiwentao/book-ramsey-103-183}{book-ramsey-103-183: github.com/VictorLiwentao/book-ramsey-103-183}
+\item
+  G. Szekeres, \emph{Tournaments and Hadamard matrices}, Enseign. Math. (2) 15 (1969), 269--278.
+\item
+  S. Kirkpatrick, C. D. Gelatt Jr. and M. P. Vecchi, \emph{Optimization by simulated annealing}, Science 220 (1983), 671--680. \href{https://doi.org/10.1126/science.220.4598.671}{doi:10.1126/science.220.4598.671}
+\item
+  N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller and E. Teller, \emph{Equation of state calculations by fast computing machines}, J. Chem. Phys. 21 (1953), 1087--1092. \href{https://doi.org/10.1063/1.1699114}{doi:10.1063/1.1699114}
+\item
+  \emph{Exact}, pseudo-Boolean solver, version 2.1.0 with changes up to b921cd1 (2026). \href{https://gitlab.com/nonfiction-software/exact}{Repository}
+\item
+  J. Elffers and J. Nordström, \emph{Divide and conquer: towards faster pseudo-Boolean solving}, in Proc. IJCAI (2018), 1291--1299. \href{https://doi.org/10.24963/ijcai.2018/180}{doi:10.24963/ijcai.2018/180}
+\item
+  W. J. Wesley, \emph{Combinatorial data}, table of \(R(B_{n-1},B_n)\) for \(n\le200\), consulted on 28 December 2026. \href{https://sites.google.com/view/wjwesley/combinatorial-data}{Table}
+\item
+  A. Koval\textquotesingle, \emph{Book and \(K_{2,n}\) Ramsey numbers from conference graphs}, version 1.1 (24 December 2026). \href{https://doi.org/10.5281/zenodo.25564757}{doi:10.5281/\allowbreak zenodo.25564757}
 \end{enumerate}
 
 \end{document}

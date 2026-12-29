@@ -1,22 +1,29 @@
 # A unified criterion for book Ramsey numbers and 36 new values
 
-Juan Luis Linares O. · ORCID 0009-0007-6510-8409 · work done with S1N · 28 December 2026
+Juan Luis Linares O. · ORCID 0009-0007-6510-8409 · work done with S1N · 29 December 2026
 
 If two sequences of length a+b, built from sets A = -A and B with |B| = a, have nonpositive total autocorrelation at every
 nonzero shift, then 2(a+b)+1 <= R(B_a, B_b) <= 2(a+b)+2. For b-a <= 4, under explicit conditions on b, the value is 2(a+b)+1.
 With S1N, an artificial intelligence system for optimization created by the author, we found such sequences for 65 pairs.
+
+Version 2 adds definitions, a comparison of the 36 new values with the known infinite families, four complete ranges (among
+them R(B_{n-1}, B_n) = 4n-1 for 2 <= n <= 75), search records, a comparison with other methods, and the 36 solutions in print.
+Theorem 1, the 65 values, the solutions and the Lean file are unchanged from version 1.
 
 | File | Content |
 |---|---|
 | article.pdf, article_es.pdf (and .tex) | the article, in English and Spanish |
 | UnifiedCriterion.lean | Theorem 1 for all a <= b, and the 65 values |
 | witnesses/ | the 65 solutions (sets A and B) |
+| ANNEX.txt, ANEXO.txt | the 36 new cases one by one, in English and Spanish: sets, page counts, margins and source of the upper bound |
+| verify_annex.py | checks ANNEX.txt from its text alone, edge by edge |
 | verify.py, verificar.s1n | independent checks of every edge and of condition (3) (Python; S1N-PROG) |
 
 ## Check
 
     shasum -a 256 -c SHA256SUMS.txt
     python3 verify.py
+    python3 verify_annex.py ANNEX.txt
 
 Lean 4.29.1 with Mathlib revision 5e932f97dd25: `lake env lean UnifiedCriterion.lean`.
 

@@ -14,12 +14,12 @@
 {\LARGE\bfseries Un criterio unificado para números de Ramsey de libros y 36 valores nuevos\par}\vspace{9pt}
 {\large Juan Luis Linares O.}\\[2pt]
 {\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
-28 de diciembre de 2026
+Versión 2, 28 de diciembre de 2026
 \end{center}
 \subsection*{Resumen}
 \addcontentsline{toc}{section}{Resumen}
 
-Un libro \(B_k\) es la unión de \(k\) triángulos que comparten una arista. Se demuestra que, para todo \(1\le a\le b\), una sola desigualdad entre las autocorrelaciones de dos palabras de largo \(a+b\) implica \(2(a+b)+1\le R(B_a,B_b)\le2(a+b)+2\). Para \(b-a\le4\), y con condiciones aritméticas explícitas sobre \(b\), el valor es exactamente \(2(a+b)+1\). La desigualdad obliga además a que \((b-a)^2+3r^2\le2(a+b)-1\), donde \(r\) es el valor central de la primera palabra, y de ahí se obtiene la cota superior. Con S1N, una inteligencia artificial de optimización creada por el autor, se hallaron las dos palabras para 65 parejas \((a,b)\), con números de Ramsey entre 41 y 435. Para 36 de ellas, que el autor dio a conocer antes en notas propias, no hallamos publicaciones anteriores. El teorema y los 65 casos están verificados en Lean 4.
+Un libro \(B_k\) es la unión de \(k\) triángulos que comparten una arista. Se demuestra que, para todo \(1\le a\le b\), una sola desigualdad entre las autocorrelaciones de dos palabras de largo \(a+b\) implica \(2(a+b)+1\le R(B_a,B_b)\le2(a+b)+2\). Para \(b-a\le4\), y con condiciones aritméticas explícitas sobre \(b\), el valor es exactamente \(2(a+b)+1\). La desigualdad obliga además a que \((b-a)^2+3r^2\le2(a+b)-1\), donde \(r\) es el valor central de la primera palabra, y de ahí se obtiene la cota superior. Con S1N, una inteligencia artificial de optimización creada por el autor, se hallaron las dos palabras para 65 parejas \((a,b)\), con números de Ramsey entre 41 y 435. Para 36 de ellas, que el autor dio a conocer antes en notas propias, no hallamos publicaciones anteriores, y ninguna sale de una familia infinita que conozcamos. Junto con valores ya publicados, cuatro de los nuevos dan \(R(B_{n-1},B_n)=4n-1\) para todo \(2\le n\le75\). El teorema y los 65 casos están verificados en Lean 4.
 
 \textbf{Palabras clave:} números de Ramsey, grafos de libro, autocorrelación periódica, grafos circulantes, optimización, inteligencia artificial, verificación formal.
 
@@ -29,9 +29,13 @@ El número de Ramsey \(R(B_a,B_b)\) es el menor \(N\) tal que toda coloración e
 
 Varias de las mejores cotas inferiores para libros de tamaño parecido provienen de grafos formados por dos bloques circulantes {[}3, 4{]}. Cuando un bloque es el complemento del otro, la condición sobre los libros se reduce a una desigualdad de autocorrelación {[}5, lema 1; 6, lema 1; 7, sección 2{]}. Aquí se escribe esa desigualdad con dos palabras y un valor central \(r\), válida para toda diferencia \(b-a\). Con ella se obtienen, en un mismo enunciado, la cota inferior, la cota superior y el valor exacto.
 
-El teorema 1 reúne en parte resultados conocidos, que se citan en cada paso: el criterio de los dos bloques, la cota superior general y las cotas exactas de la tabla 1. La conclusión (a) ya estaba demostrada para una familia infinita: \(a+b=q^2\), con \(q\) potencia de un primo, \(q\equiv3\pmod4\) y diferencia impar de 1 a \(q\) {[}6, teorema 4{]}. Para el caso particular \(d=b-a=2\), \(b\) par y \(r=-1\), Ardila publicó antes una condición equivalente con dos palabras; también una expresión equivalente del margen de la sección 5.1 {[}6, teorema 5 y su demostración{]}. Para una diferencia cualquiera no hallamos publicados la desigualdad (b), el hecho de que (b) asegura siempre la condición de la cota superior, ni el enunciado conjunto. La desigualdad (b) se deduce en pocas líneas de identidades conocidas. El aporte principal son 36 valores exactos de los que no hallamos publicación previa a nuestras notas.
+Para libros de tamaño consecutivo, Rousseau y Sheehan demostraron \(R(B_{n-1},B_n)\le4n-1\) {[}1{]}, y Wesley conjeturó que siempre hay igualdad {[}3{]}. Lidický, McKinley, Pfender y Van Overberghe la probaron para \(n\le21\) {[}4{]}. Wesley la obtuvo por su cuenta para \(n\le20\) y para una familia infinita {[}3{]}. Turturean dio construcciones para todo \(n\le56\) {[}18{]} y Aybar para todo \(n\le34\) {[}26{]}; Bhattacharjee dio construcciones para \(n=58\) y \(n=67\) {[}28{]}. Chung, Du y Wesley dieron también una para \(n=67\) y anunciaron varias familias infinitas {[}29{]}; Chung y Wesley demostraron después los resultados de esas familias {[}11{]}. Ardila {[}27{]} y Li {[}30{]} resolvieron \(n=103\) y \(n=183\). El apéndice A de {[}11{]} y la tabla en línea de Wesley {[}36{]} reúnen las fuentes de los valores conocidos con \(n\le200\). Nuestros siete casos de este tipo, \(n=64\), 65, 68, 73, 78, 81 y 109, figuraban abiertos en la versión 1 de ese apéndice. Para otras diferencias entre los libros hay construcciones y valores en {[}5, 6, 7, 8, 20, 25{]}.
 
-La sección 2 fija la notación, la 3 enuncia el teorema y la 4 lo demuestra. Las secciones 5 y 6 describen la búsqueda y los 65 valores. La 7 discute los límites.
+El teorema 1 reúne en parte resultados conocidos, que se citan en cada paso: el criterio de los dos bloques, la cota superior general y las cotas exactas de la tabla 1. La conclusión (a) ya estaba demostrada para una familia infinita: \(a+b=q^2\), con \(q\) potencia de un primo, \(q\equiv3\pmod4\) y diferencia impar de 1 a \(q\) {[}6, teorema 4{]}. Para el caso particular \(d=b-a=2\), \(b\) par y \(r=-1\), Ardila publicó antes una condición equivalente con dos palabras; también una expresión equivalente del margen de la sección 5.1 {[}6, teorema 5 y su demostración{]}. Para una diferencia cualquiera no hallamos publicados la desigualdad (b), el hecho de que (b) asegura siempre la condición de la cota superior, ni el enunciado conjunto. La desigualdad (b) se deduce en pocas líneas de identidades conocidas. El aporte principal son 36 valores exactos de los que no hallamos publicación previa a nuestras notas. La sección 6 compara esos valores, familia por familia, con las construcciones infinitas conocidas y no halla ninguna que los dé.
+
+\textbf{Qué es S1N.} Las palabras se buscaron con S1N, una inteligencia artificial de optimización creada por el autor. S1N es un sistema de programas que busca soluciones con reglas y heurísticas, y tiene un lenguaje de programación propio, S1N-PROG. No es un modelo de lenguaje, y en esta búsqueda no se usó aprendizaje automático. En unas búsquedas elige primero el grafo de un bloque y busca después las aristas entre los dos bloques; en otras busca todo a la vez. Las demostraciones no dependen de S1N, porque cada valor nuevo se comprueba con los conjuntos impresos en el apéndice.
+
+La sección 2 fija la notación, la 3 enuncia el teorema y la 4 lo demuestra. La sección 5 describe la búsqueda y la 6, los 65 valores y su relación con las familias conocidas. La 7 compara la búsqueda con otros métodos y la 8 discute los límites. El apéndice trae las 36 soluciones nuevas.
 
 \section{Definiciones}
 
@@ -44,6 +48,8 @@ Sean \(1\le a\le b\) enteros, \(m=a+b\) y \(d=b-a\). Sean \(A\) y \(B\) subconju
 \textbf{Autocorrelación periódica.} Para \(F:\mathbb Z_m\to\mathbb Z\), \[C_F(j)=\sum_{i\in\mathbb Z_m}F(i)\,F(i+j).\tag{2}\]
 
 \fuente{Fuente: definición habitual; se usa para números de Ramsey de libros en {[}5, sección 3{]}.}
+
+\textbf{Grafos circulantes.} Un grafo de \(m\) puntos es circulante si sus puntos se pueden numerar con \(\mathbb Z_m\) de modo que \(i\) y \(k\) estén unidos exactamente cuando \(k-i\) está en un conjunto fijo, simétrico y sin el 0. En ese orden, cada fila de la matriz de adyacencia es la anterior corrida un lugar en forma cíclica. Un grafo de \(2m\) puntos es circulante por dos bloques si sus puntos se pueden nombrar \(x_i\) e \(y_i\), con \(i\in\mathbb Z_m\), de modo que su matriz de adyacencia conste de cuatro bloques circulantes de tamaño \(m\) {[}3{]}. Cada mitad es entonces un grafo circulante, y que \(x_i\) e \(y_k\) estén unidos depende sólo de \(k-i\). El grafo rojo que sigue es de este tipo, y sus dos mitades son complementarias.
 
 \textbf{La coloración.} Se toman dos copias de \(\mathbb Z_m\), con puntos \(x_i\) e \(y_i\). La arista \(x_ix_k\) es roja si \(k-i\in A\); la arista \(y_iy_k\) es roja si \(k-i\notin A\); la arista \(x_iy_k\) es roja si \(k-i\in B\). Las demás son azules. El grafo tiene \(2(a+b)\) puntos.
 
@@ -217,7 +223,7 @@ Como \(d(d^2+1)\) vale 2, 10 y 68, sólo quedan \(b=1\), \(b=6\) y \(b=70\), en 
 
 \section{Búsqueda de las palabras}
 
-El teorema 1 reduce la cota inferior a encontrar \(A\) y \(B\). Para 434 puntos, por ejemplo, hay \(2^{93961}\) coloraciones, y basta hallar dos palabras de largo 217 que cumplan 108 desigualdades. La búsqueda se hizo con S1N, una inteligencia artificial de optimización creada por el autor. S1N selecciona los conjuntos \(A\) con un criterio espectral y busca \(B\) por intercambios, con memoria de los cambios recientes. Las coloraciones obtenidas se comprueban aparte, en Lean 4.
+El teorema 1 reduce la cota inferior a encontrar \(A\) y \(B\). Para 434 puntos, por ejemplo, hay \(2^{93961}\) coloraciones, y basta hallar dos palabras de largo 217 que cumplan 108 desigualdades. La búsqueda se hizo con S1N, que selecciona los conjuntos \(A\) y busca \(B\) por intercambios. Las coloraciones obtenidas se comprueban aparte, en Lean 4.
 
 \textbf{5.1. Margen.} Para un punto cualquiera \(x\), sea \(U\) la suma, con signo, de \(p_{\max}-p(xy)\) sobre los demás puntos \(y\) de su bloque. De (6) y (7), \[U=\frac{2(a+b)-1-d^2-3r^2}4.\tag{12}\]
 
@@ -233,20 +239,36 @@ Para \(d=1\) y \(U>0\), los conjuntos \(A\) a los que no se impone otra simetrí
 
 \fuente{Fuente: este trabajo. Es una fórmula empírica: el coeficiente 0,20 se midió por muestreo con \(m=103\) y \(m=105\), y no está demostrado.}
 
+Los valores 255, 259, 271 y 291 se hallaron antes de tener (14), con reglas anteriores. Las búsquedas de 311, 323 y 435 usaron conjuntos con simetría, a los que (14) no se aplica.
+
 En una prueba con 194, 198 y 202 puntos, no usados para ajustarla, cada grupo tuvo 24 conjuntos \(A\) por tamaño y 100 búsquedas por conjunto. Se contaron soluciones distintas para cada \(A\), salvo traslación y reflexión de \(B\). Los totales fueron 193 con (14), 149 con nuestra regla anterior y 33 al azar. Los grupos podían compartir conjuntos \(A\), y la ventaja sobre la regla anterior viene casi toda de los 194 puntos.
 
-\textbf{5.3. Búsqueda de \(B\).} Con \(A\) fijo se parte de un \(B\) al azar y se intercambia un elemento de \(B\) por uno de fuera, con una lista de cambios vedados {[}19{]}, hasta cumplir (3). En los tamaños chicos se mueven los dos conjuntos. En algunos casos se impone una simetría: un elemento invertible \(u\ne1\) de \(\mathbb Z_m\) tal que \(uA=A\) y \(uB\) es un traslado de \(B\). De las 65 soluciones \((A,B)\) halladas, 25 tienen una simetría así y 40 no.
+\textbf{5.3. Búsqueda de \(B\).} Sea \(u_j\) el margen \(p_{\max}-p(xy)\) para dos puntos de un mismo bloque cuyos índices difieren en \(j\). Un conjunto \(B\) se mide con \[E=\sum_{j=1}^{\lfloor m/2\rfloor}\max(0,-u_j),\qquad S=\sum_{j=1}^{\lfloor m/2\rfloor}u_j^2,\qquad u_j=-\frac{C_P(j)+C_Q(j)}4.\tag{15}\]
+
+\fuente{Fuente: este trabajo, a partir de (6). La condición (3) equivale a \(E=0\).}
+
+Se parte de un \(B\) al azar y se intercambia un elemento de \(B\) por uno de fuera, hasta llegar a \(E=0\). Sin simetría hay \(ab\) intercambios posibles, y cada uno cambia el color de \(2m\) aristas entre los bloques; con simetría se intercambian órbitas completas. Se usaron dos formas de avanzar.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Búsqueda tabú} {[}19{]}, con \(A\) fijo. En cada paso se evalúan todos los intercambios permitidos y se hace el mejor. Los elementos recién cambiados quedan vedados un tiempo. Así salieron 255, 259, 271 y 291, con un puntaje que premia bajar \(E\) y \(S\) y que lleva pesos por giro. También salieron así los tres casos que faltaban con \(d=3\): 159, 167 y 175.
+\item
+  \textbf{Intercambios al azar.} Se propone un intercambio y se acepta o no con la regla de Metropolis {[}33{]}, a temperatura fija. Así salieron los demás. Con \(d=1\) el conjunto \(A\) queda fijo; con las otras diferencias se mueven los dos conjuntos.
+\end{itemize}
+
+En algunos casos se impone una simetría: un elemento invertible \(g\ne1\) de \(\mathbb Z_m\) tal que \(gA=A\) y \(gB\) es un traslado de \(B\). De las 65 soluciones \((A,B)\) halladas, 25 tienen una simetría así y 40 no.
 
 \textbf{5.4. Observaciones sobre la búsqueda.} Son mediciones en pocos tamaños, no teoremas.
 
 \begin{itemize}
 \tightlist
 \item
-  Que la suma de los excesos sobre (3) fuera pequeña no indicó estar más cerca de las soluciones conocidas.
+  Que \(E\) fuera pequeño no indicó estar más cerca de las soluciones conocidas.
 \item
   Con 174 puntos y dos conjuntos \(A\), aceptar sólo cambios que mejoran, con memoria de los estados visitados, dio aproximadamente entre el 5 y el 10 \% de las soluciones de la búsqueda completa, por millón de estados evaluados.
 \item
-  Los tres últimos casos con \(d=3\) salieron en segundos al evaluar todos los intercambios en cada paso, después de fallar con intercambios al azar.
+  Los tres casos que faltaban con \(d=3\) salieron en segundos al evaluar todos los intercambios en cada paso, después de fallar con intercambios al azar.
 \end{itemize}
 
 \section{Resultados}
@@ -367,14 +389,98 @@ Casos
 
 Los 29 valores marcados están en {[}25{]}, del 20 de diciembre de 2026; 14 de ellos estaban ya en {[}20{]}, del 17 de diciembre. Nuestra búsqueda los halló después y por su cuenta. De las otras 36 parejas, que dan 34 números distintos, no se halló publicación anterior a las notas en que se dieron a conocer {[}21{]}. La comparación, hecha pareja por pareja hasta el 28 de diciembre de 2026, incluyó {[}2, 5, 6, 7, 20, 22, 23, 25{]}.
 
-\textbf{Predicción escrita antes de buscar.} Para \(d=3\) y \(d=4\) se eligieron 41 casos de la tabla 1 con \(12\le b\le45\), sin valor en las fuentes revisadas hasta entonces. Antes de buscar se predijo hallar solución en al menos el 70 \% de los 27 con \(b\le34\), y se exigió que dos verificaciones independientes aceptaran cada una. En la primera pasada salieron 23, un 85 \%. Después conocimos {[}20{]} y {[}25{]}, donde esos 27 valores ya estaban publicados: la prueba mide el método y no aporta valores nuevos. Con más tiempo, y con simetría en algunos, salieron los 41. De los 14 con \(b\ge35\), 12 no tenían publicación anterior hallada.
+\textbf{Las familias conocidas.} Un grafo de conferencia de \(v\) puntos es un grafo fuertemente regular de parámetros \(\big(v,\frac{v-1}2,\frac{v-5}4,\frac{v-1}4\big)\). Para que exista, \(v\) debe ser de la forma \(4k+1\) y suma de dos cuadrados {[}15{]}. La tabla 3 compara nuestras 36 parejas con las familias de construcciones que hallamos publicadas hasta el 28 de diciembre de 2026. De la familia de {[}27{]} no está demostrado que sea infinita.
 
-\textbf{Tabla 3. Verificación de los 65 casos}
+\textbf{Tabla 3. Las familias conocidas y las 36 parejas}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.06}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.36}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.38}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fuente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué pide la familia
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué pasa con nuestros casos
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & {[}1; 37{]} & un grafo de conferencia de \(4b+1\) puntos; ahí el valor es \(4b+2\) & no existe: ningún \(4b+1\) es suma de dos cuadrados \\
+0 & {[}8, teorema 1.1{]} & un grafo de conferencia de \(b\) o de \(2b-1\) puntos & ningún \(b\) ni \(2b-1\) cumple las dos condiciones necesarias \\
+0 & {[}5{]} & \(b\) impar y \(2b+1\) potencia de un primo \(\equiv3\pmod8\) & sólo \(b=35\) es impar, y \(71\equiv7\pmod8\) \\
+0 & {[}5{]} & \(b=2q\), con \(q\) impar y un par de Legendre simétrico y antisimétrico de orden \(q\) & sólo \(62=2\cdot31\) es de esa forma, y no hay un par así de orden 31 \\
+0 & {[}5; 6, teorema 5{]} & \(b=2q\), con \(q=x^2+4\equiv5\pmod8\) potencia de un primo; o \(b=s^2\), con \(s\equiv3\pmod4\) potencia de un primo & ninguno \\
+1 & {[}3{]} & \(2b-1\) potencia de un primo \(\equiv1\pmod4\) & \(127\equiv3\pmod4\); los otros seis no son potencias de un primo \\
+1 & {[}11, teorema 2{]} & un grafo de conferencia de \(2b-1\) puntos & sólo 145 cumple las condiciones necesarias, y no conocemos un grafo así \\
+1 & {[}11, teorema 3{]} & un grafo de conferencia de \(b-1\) puntos & ninguno cumple las condiciones necesarias \\
+1 & {[}11, teorema 4{]} & \(2b-1\) potencia de un primo \(\equiv3\pmod8\) & \(127\equiv7\pmod8\); los otros no son potencias de un primo \\
+1 & {[}11, teorema 5{]} & \(2b-1=\frac{t(t-1)}2\), con \(t\ge7\) potencia de un primo \(\equiv3\pmod4\) & \(16b-7\) tendría que ser un cuadrado, y no lo es \\
+1 & {[}18, 26{]}, a partir de {[}31{]} & \(4b-1\) potencia de un primo \(\equiv3\pmod8\) & \(271\) y \(311\) son \(\equiv7\pmod8\); los otros no son potencias de un primo \\
+1 & {[}18{]} & \(2b-1=u^4\) o \(9u^4\) & ninguno \\
+1 & {[}27{]} & \(2b-1=5q\), con \(q\equiv1\pmod8\) potencia de un primo y \(\lvert x\pm y\rvert\in\{1,3\}\) para algún signo, donde \(q=x^2+4y^2\) es la representación de Dickson, con \(x\equiv1\pmod4\) & 135, 145 y 155 dan \(q=27\), 29 y 31; los otros no son múltiplos de 5 \\
+1, 3 & {[}6, teoremas 3 y 4{]} & \(a+b=q^2\), con \(q\equiv3\pmod4\) potencia de un primo y \(d\le q\); o \(d=3\) y \(a+b=3^{2k}\) & ninguna suma \(a+b\) es un cuadrado \\
+2 & {[}5; 6, teorema 4; 8{]} & todas las que hallamos dan \(b\) impar & nuestros once \(b\) son pares \\
+3 & {[}5, teorema 1{]} & una matriz de Hadamard simétrica de orden \(4(b-1)\) con diagonal constante; ahí el valor es \(4b-4\) & no existe: ningún \(b-1\) es un cuadrado \\
+4 & ninguna & no hallamos una familia con \(d=4\) & \\
+\end{longtable}
+}
+
+En 29 de las 36 parejas falla una condición aritmética de cada familia con su misma diferencia. Para las cinco con \(d=4\) no hallamos una familia con la cual comparar. Las otras dos piden algo más. Para obtener \(R(B_{62},B_{62})=249\) con la construcción de {[}5, teorema 3{]} haría falta un par de Legendre de orden 31 como el de la tabla; una búsqueda completa no halló ninguno. Para obtener \(R(B_{72},B_{73})=291\) con la de {[}11, teorema 2{]} haría falta un grafo de conferencia de 145 puntos. Ese orden cumple las dos condiciones necesarias, y no sabemos si el grafo existe. Nuestras coloraciones demuestran los dos valores sin usar esas construcciones.
+
+Aun si existiera, nuestra coloración sería otra. En la construcción del teorema 2 de {[}11{]}, cada arista tiene el máximo de páginas permitido o una menos {[}11, lema 7{]}. En cada una de nuestras siete coloraciones con \(d=1\) hay aristas con al menos dos páginas menos que el máximo. Por eso ninguna es isomorfa a una de esa construcción.
+
+\textbf{Tramos completos.} Unidos a los valores ya publicados, los nuevos cierran tramos sin huecos.
+
+\textbf{Tabla 4. Tramos en que se conocen todos los valores}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.04}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.24}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.22}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tramo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R(B_a,B_b)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nuestros \(b\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fuentes de los otros
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & todo \(b\) de 2 a 75 & \(4b-1\) & 64, 65, 68, 73 & {[}11, apéndice A; 36{]} \\
+2 & todo \(b\) par de 22 a 40 & \(4b-3\) & 32, 34, 36, 38, 40 & {[}6, teorema 5{]} \\
+3 & todo \(b\) de 12 a 45 & \(4b-4\) si \(b=17\), 26 o 37; \(4b-5\) en los demás & 35, 39, 40, 41, 43, 44, 45 & {[}5, teorema 1; 6, teorema 3; 20; 25{]} \\
+4 & todo \(b\) de 11 a 36 y los pares de 38 a 44 & \(4b-7\) & 36, 38, 40, 42, 44 & {[}20, 25{]} \\
+\end{longtable}
+}
+
+En particular, la conjetura \(R(B_{n-1},B_n)=4n-1\) queda comprobada para todo \(2\le n\le75\). Son tramos finitos, y de ellos no se deduce una familia infinita.
+
+\textbf{Predicción escrita antes de buscar.} Para \(d=3\) y \(d=4\) se eligieron 41 casos de la tabla 1 con \(12\le b\le45\), sin valor en las fuentes revisadas hasta entonces. Antes de buscar se predijo hallar solución en al menos el 70 \% de los 27 con \(b\le34\), y se exigió que dos verificaciones independientes aceptaran cada una. En la primera pasada salieron 23, un 85 \%. Después conocimos {[}20{]} y {[}25{]}, donde esos 27 valores ya estaban publicados: la prueba mide el método y no aporta valores nuevos. Con más tiempo, y con simetría en algunos, salieron los 41. De los 14 con \(b\ge35\), 12 no tenían publicación anterior hallada.
+
+\textbf{Tabla 5. Verificación de los 65 casos}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.62}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.38}}@{}}
 \toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 Prueba
@@ -393,9 +499,62 @@ Los 65 con un elemento alterado a propósito & rechazados los 65 \\
 \end{longtable}
 }
 
+\section{Registros y comparación de la búsqueda}
+
+\textbf{7.1. Registros.} La tabla 6 da los datos de cuatro corridas en que apareció la solución, hasta el final del lote que la contenía y con todos los conjuntos \(A\) probados en la corrida.
+
+\textbf{Tabla 6. Corridas en que aparecieron cuatro de los valores}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+& 255 & 259 & 271 & 291 \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Partidas & 111.360 & 2.893.968 & 2.705.353 & 76.669.199 \\
+Tiempo & 83,8 s & 4.673 s & 623 s & 11.863 s \\
+Tarjeta gráfica & NVIDIA L4 & NVIDIA L4 & NVIDIA L4 & NVIDIA A100 \\
+\end{longtable}
+}
+
+No se cuentan las corridas anteriores sin éxito, los ajustes ni la elección de los conjuntos \(A\), así que estos tiempos no estiman lo que cuesta un caso. Para 271, una búsqueda anterior de 7.920 partidas llegó sólo a \(E=3\). Para 291, otra de 71.047.680 partidas llegó sólo a \(E=1\). No hallar una solución no prueba que no exista. Los casos 311, 323 y 435 se buscaron en un solo computador, con un chip Apple M5 Pro, y con simetrías de orden 2, 2 y 3.
+
+\textbf{7.2. Comparación con otros métodos.} Se comparó la búsqueda tabú de S1N con un recocido simulado {[}32{]} sobre \(B\), en ocho casos con \(d=1\) que otros autores ya habían resuelto. El recocido sigue la segunda etapa de la búsqueda de Turturean {[}18{]}, pero el programa es nuestro. El resultado describe a S1N y no evalúa los trabajos anteriores. Los dos programas recibieron los mismos dos conjuntos \(A\) por tamaño, elegidos con S1N. Cada uno hizo doce corridas por tamaño, con un núcleo del mismo procesador. En total tuvo unos 120 segundos por tamaño hasta \(b=37\) y unos 540 desde \(b=40\). Los tamaños, los tiempos y las medidas se fijaron por escrito antes de correr.
+
+\textbf{Tabla 7. Soluciones por minuto de un núcleo, con \(A\) fijo}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\(b\) & S1N & Recocido & Razón & Evaluaciones \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+24 & 343.617 & 82.577 & 4,16 & 0,69 \\
+29 & 259.753 & 14.937 & 17,4 & 3,28 \\
+32 & 50.515 & 1.573 & 32,1 & 5,01 \\
+37 & 5.900 & 166 & 35,4 & 7,78 \\
+40 & 757 & 17,8 & 42,6 & 7,72 \\
+44 & 34,4 & 0,33 & 103 & 16,2 \\
+45 & 78,6 & 0,56 & 141 & 24,6 \\
+48 & 2,11 & 0 & sin definir & sin definir \\
+\end{longtable}
+}
+
+La columna Razón divide las soluciones por minuto de S1N por las del recocido. La columna Evaluaciones divide los intercambios evaluados por solución del recocido por los de S1N. Las soluciones pueden estar repetidas. Con \(b=44\) y \(b=45\) el recocido halló sólo tres y cinco soluciones, de modo que esas razones son gruesas.
+
+Otros dos métodos tienen una tarea distinta, porque también deben hallar \(A\). Nuestra versión del recocido conjunto de Aybar {[}26{]} halló 1.335, 153, 2 y 0 soluciones con \(b=24\), 29, 32 y 37, en 120 segundos por tamaño. La programación entera, que Wesley usó con otro programa {[}3{]}, se probó con Exact {[}34{]}, basado en {[}35{]}. Halló solución en los seis intentos con \(b=12\) y en los seis con \(b=16\), y en ninguno de los seis con \(b=20\) ni de los seis con \(b=24\), con un límite de 60 segundos por intento.
+
+La comparación tiene límites. Nuestras dos versiones del recocido tuvieron sólo minutos de ajuste y usan C común; S1N llevaba semanas de ajuste y usa instrucciones propias del procesador. No se contó la preparación de los conjuntos \(A\), de unos 2 segundos por tamaño. Los conjuntos \(A\) se eligieron con S1N, lo que puede favorecerlo, y sólo hubo dos por tamaño. Todos los casos son menores que los nuevos con \(d=1\), así que las razones no se pueden extrapolar. Contando otras variantes de S1N hubo 408 corridas, y 283 hallaron solución. Un verificador aparte reconstruyó la coloración completa de una solución de cada una de esas 283 y las aceptó todas.
+
 \section{Discusión}
 
 \textbf{Existencia.} El teorema 1 no afirma que existan palabras que cumplan (3) para toda pareja. En el recuento completo de \(3\le a+b\le27\) hay 68 parejas con \(U\ge0\) para algún \(r\), y 57 tienen solución. Para \(d=1\) se conjetura que \(R(B_{n-1},B_n)=4n-1\) para todo \(n\ge2\) {[}2, 5.3(h){]}.
+
+\textbf{Familias infinitas.} No reconocimos una regla común en las 36 soluciones nuevas. También se buscaron soluciones con \(d=1\) y mucha simetría para los 50 valores de \(n\le200\) que quedan abiertos. Se recorrieron 4.133 familias de simetrías, con grupos de hasta tres generadores, a lo más 31 órbitas por conjunto y menos de \(2^{28}\) combinaciones por lista, y no apareció ninguna solución. En 17 de esos valores no hallamos familias admisibles dentro de esos topes. Esto no descarta soluciones con menos simetría, como las de 311, 323 y 435. Para \(d=2\), el producto de dos factores fijos con la matriz de Seidel de un grafo de conferencia da familias infinitas con \(b\) impar. Con \(b\) par, cada par de factores da a lo más un número finito de casos {[}21, nota de los 17 valores{]}. Hallar una familia infinita que contenga alguno de estos casos queda abierto.
 
 \textbf{Diferencias mayores.} Con \(d\ge5\), si se cumple (3), el teorema deja dos valores posibles. En las fuentes revisadas hay valores exactos con \(5\le d\le7\) iguales a \(2(a+b)+1\) {[}7, 22, 23, 24{]}, por ejemplo \(R(B_8,B_{13})=43\) y \(R(B_9,B_{16})=51\). Los de {[}7{]} dependen de las cotas superiores de {[}22{]}. También hay excepciones, como la primera del párrafo siguiente.
 
@@ -403,10 +562,82 @@ Los 65 con un elemento alterado a propósito & rechazados los 65 \\
 
 \textbf{Problema abierto.} El menor caso con \(d=1\) que sigue sin resolver en nuestra lista es \(R(B_{75},B_{76})\), donde el teorema 1 daría 303. Bastaría hallar dos palabras de largo 151 que cumplan (3).
 
-\section*{Disponibilidad y declaración}
-\addcontentsline{toc}{section}{Disponibilidad y declaración}
+\section*{Disponibilidad, declaración y agradecimientos}
+\addcontentsline{toc}{section}{Disponibilidad, declaración y agradecimientos}
 
-Los depósitos de {[}21{]} contienen las soluciones de los valores nuevos y sus verificadores. Acompañan a este artículo las pruebas en Lean del teorema 1 y de los 65 valores, las 65 soluciones y dos verificadores. El código de búsqueda de S1N no se incluye. Además de S1N, en la búsqueda, las demostraciones y la redacción se usaron asistentes de inteligencia artificial (Claude, OpenAI Codex y Gemini). El autor dirigió el trabajo y responde por su contenido.
+Las pruebas en Lean del teorema 1 y de los 65 valores, las 65 soluciones y dos verificadores están en un solo depósito, \href{https://doi.org/10.5281/zenodo.25735838}{10.5281/zenodo.25735838}, que lleva siempre a la última versión. El archivo ANEXO.txt da los 36 casos nuevos uno por uno: los conjuntos, el mayor número de páginas por color, los márgenes de (15) y la fuente de la cota superior. Los depósitos de {[}21{]} tienen los anuncios originales. Esta es la versión 2: agrega a la primera las definiciones de grafos circulantes, la comparación con las familias conocidas, los tramos completos, la sección 7 y las soluciones impresas. El código de búsqueda de S1N no se incluye, de modo que las soluciones se pueden comprobar, pero las corridas de búsqueda no se pueden repetir exactamente. Además de S1N, en la búsqueda, las demostraciones y la redacción se usaron asistentes de inteligencia artificial (Claude, OpenAI Codex y Gemini). El autor dirigió el trabajo y responde por su contenido.
+
+Agradezco a William J. Wesley la comprobación de las construcciones de 255 y 259 y su orientación, que incluyó las sugerencias de reunir los casos en un solo artículo, dar más contexto matemático y comparar S1N con otros métodos. Agradezco también a los autores de las construcciones y búsquedas anteriores citadas aquí, sobre las que se apoya este trabajo.
+
+\section*{Apéndice. Las 36 soluciones nuevas}
+\addcontentsline{toc}{section}{Apéndice. Las 36 soluciones nuevas}
+
+Cada cifra hexadecimal vale cuatro posiciones seguidas, leídas de izquierda a derecha, y un 1 indica que la posición está en el conjunto. Para \(A\) las posiciones son \(j=1,\dots,\lfloor m/2\rfloor\), y el resto sale de \(A=-A\). Para \(B\) son \(j=0,\dots,m-1\). Aquí \(m=a+b=2b-d\). La última cifra se completa con ceros. En la figura 1, por ejemplo, \(A=\{1,4\}\) se escribe \texttt{8} y \(B=\{0\}\) se escribe \texttt{80}.
+
+\textbf{Tabla 8. Los conjuntos \(A\) y \(B\) de los 36 valores nuevos}
+
+{\def\LTcaptype{none} % do not increment counter
+{\fontsize{7.5}{9.5}\selectfont\setlength{\tabcolsep}{4pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.04}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.05}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.07}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.27}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.57}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(b\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(A\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(B\)
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & 32 & 129 & \texttt{17073ba5} & \texttt{25d9f7866504d6d2} \\
+0 & 35 & 141 & \texttt{19295df30} & \texttt{f87c4cb419c2d32aac} \\
+0 & 40 & 161 & \texttt{64155a7ec3} & \texttt{09975e84ee42d9db29c3} \\
+0 & 44 & 177 & \texttt{ac42c9e37e1} & \texttt{6722858719afb67595604f} \\
+0 & 52 & 209 & \texttt{f1d6476bb0243} & \texttt{e9dde4e94cabc13165e54f4016} \\
+0 & 62 & 249 & \texttt{ac9f86d4065a9c74} & \texttt{ccc41bc18b950290e5ed30537d93f7b} \\
+1 & 64 & 255 & \texttt{d87d2ced670224e8} & \texttt{a3b665fb518a0ceb0078baa3dee214c6} \\
+1 & 65 & 259 & \texttt{2d6986572747f8a2} & \texttt{472d90d7fc6e78f7c06111915b3740d28} \\
+1 & 68 & 271 & \texttt{c03949abd075fcd18} & \texttt{923c27739551389c1c75c925b295b7f432} \\
+1 & 73 & 291 & \texttt{858217f136cee5596a} & \texttt{e0ea3ac9253471e3ffcd40664e774a21cf410} \\
+1 & 78 & 311 & \texttt{ff851e90a4dc8b88e2b0} & \texttt{f96eaf3a5fb20c223d7c910f244e233570d252c} \\
+1 & 81 & 323 & \texttt{f3cf9514d8b814af489a} & \texttt{34a4dfd209197f1d4612601fca9e8ee3dc26e3198} \\
+1 & 109 & 435 & \texttt{579fd9306d5cf0a8e4087c2791d} & \texttt{73daaa4b1487ea76e691dcad11239a3b7ed97ad1053d613908b6090} \\
+2 & 32 & 125 & \texttt{a6f6e018} & \texttt{ae41934af1ad8788} \\
+2 & 34 & 133 & \texttt{45e24acf0} & \texttt{f20be2938488f77a0} \\
+2 & 36 & 141 & \texttt{a9dec90b0} & \texttt{50cf68384b87bb231c} \\
+2 & 38 & 149 & \texttt{e7a45da180} & \texttt{1d56165f60c856227bc} \\
+2 & 40 & 157 & \texttt{3e6d65421c} & \texttt{c4130353dfa8666d86ac} \\
+2 & 44 & 173 & \texttt{8243f46bcb8} & \texttt{05d6332615a6bb01ab7ccc} \\
+2 & 46 & 181 & \texttt{50fcde892e40} & \texttt{8b0803ba9c5bba39ce5cb48} \\
+2 & 50 & 197 & \texttt{2cef43b441cb0} & \texttt{622c4d14de05853ebd73f3508} \\
+2 & 58 & 229 & \texttt{5c5de2bd625b080} & \texttt{711e2750c18fc84c549edfb6249b4} \\
+2 & 62 & 245 & \texttt{03612fd58c37cba0} & \texttt{79c2257acad91d5998c1c5952743d94} \\
+2 & 68 & 269 & \texttt{eee0174b0b16e8738} & \texttt{0614c542b285bfcb284d36dcdcde91785c} \\
+3 & 35 & 135 & \texttt{70135f4a8} & \texttt{02f31d33156cfa24c} \\
+3 & 39 & 151 & \texttt{0eb63d1390} & \texttt{852e39d9fa28b790a24} \\
+3 & 40 & 155 & \texttt{6b14587f44} & \texttt{c99d8bcb2d8c202a1bf0} \\
+3 & 41 & 159 & \texttt{05b6558cf8} & \texttt{3ec58d02b297c7915c8c} \\
+3 & 43 & 167 & \texttt{374a22939f0} & \texttt{0b5e0f3116dee2d0ee888} \\
+3 & 44 & 171 & \texttt{456e418bc7c} & \texttt{a4a24c07b59633e34d52e8} \\
+3 & 45 & 175 & \texttt{a760f389236} & \texttt{c147eb6ae09ecfc9942414} \\
+4 & 36 & 137 & \texttt{6f9606354} & \texttt{940d8244f5de89ca7} \\
+4 & 38 & 145 & \texttt{eb4999e05} & \texttt{868e365e502e015ef5} \\
+4 & 40 & 153 & \texttt{ac41c966f4} & \texttt{b756527781a08c7c21d} \\
+4 & 42 & 161 & \texttt{64435deb07} & \texttt{f061a456d0a8896ecf1b} \\
+4 & 44 & 169 & \texttt{21b82f6b354} & \texttt{bbc8869c980be678e0b45} \\
+\end{longtable}}
+}
 
 \section*{Referencias}
 \addcontentsline{toc}{section}{Referencias}
@@ -464,6 +695,30 @@ Los depósitos de {[}21{]} contienen las soluciones de los valores nuevos y sus 
   latenights054, \emph{Two book Ramsey numbers at gap five} (2026). \href{https://doi.org/10.5281/zenodo.25510270}{doi:10.5281/\allowbreak zenodo.25510270}
 \item
   latenights054, \emph{52 book Ramsey certificates and a Hadamard criterion at gap three} (2026). \href{https://doi.org/10.5281/zenodo.25462864}{doi:10.5281/\allowbreak zenodo.25462864}
+\item
+  B. Aybar, \emph{New results on book Ramsey numbers \(R(B_{n-1},B_n)\)}, repositorio público (2026). \href{https://github.com/baybar1507/book-ramsey-numbers}{book-ramsey-numbers: github.com/baybar1507/book-ramsey-numbers}
+\item
+  D. Ardila, \emph{Quartic-coset constructions for composite nearly diagonal book Ramsey numbers}, repositorio público (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-5q}{book-ramsey-5q: github.com/nihilist-narwhal/book-ramsey-5q}
+\item
+  D. Bhattacharjee, \emph{Book Ramsey numbers \(R(B_{57},B_{58})=231\) and \(R(B_{66},B_{67})=267\): data, checks, search and Lean 4 proofs} (2026). \href{https://doi.org/10.5281/zenodo.23393415}{doi:10.5281/\allowbreak zenodo.23393415}
+\item
+  S. Chung, W. Du y W. J. Wesley, \emph{Autonomous mathematical discovery in an open-world multi-agent environment} (2026). \href{https://arxiv.org/abs/2608.23691}{arXiv:2608.23691}
+\item
+  V. Li, \emph{Two exact book Ramsey numbers}, repositorio público (2026). \href{https://github.com/VictorLiwentao/book-ramsey-103-183}{book-ramsey-103-183: github.com/VictorLiwentao/book-ramsey-103-183}
+\item
+  G. Szekeres, \emph{Tournaments and Hadamard matrices}, Enseign. Math. (2) 15 (1969), 269--278.
+\item
+  S. Kirkpatrick, C. D. Gelatt Jr. y M. P. Vecchi, \emph{Optimization by simulated annealing}, Science 220 (1983), 671--680. \href{https://doi.org/10.1126/science.220.4598.671}{doi:10.1126/science.220.4598.671}
+\item
+  N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller y E. Teller, \emph{Equation of state calculations by fast computing machines}, J. Chem. Phys. 21 (1953), 1087--1092. \href{https://doi.org/10.1063/1.1699114}{doi:10.1063/1.1699114}
+\item
+  \emph{Exact}, programa pseudobooleano, versión 2.1.0 con cambios hasta b921cd1 (2026). \href{https://gitlab.com/nonfiction-software/exact}{Repositorio}
+\item
+  J. Elffers y J. Nordström, \emph{Divide and conquer: towards faster pseudo-Boolean solving}, en Proc. IJCAI (2018), 1291--1299. \href{https://doi.org/10.24963/ijcai.2018/180}{doi:10.24963/ijcai.2018/180}
+\item
+  W. J. Wesley, \emph{Combinatorial data}, tabla de \(R(B_{n-1},B_n)\) para \(n\le200\), consultada el 28 de diciembre de 2026. \href{https://sites.google.com/view/wjwesley/combinatorial-data}{Tabla}
+\item
+  A. Koval\textquotesingle, \emph{Book and \(K_{2,n}\) Ramsey numbers from conference graphs}, versión 1.1 (24 de diciembre de 2026). \href{https://doi.org/10.5281/zenodo.25564757}{doi:10.5281/\allowbreak zenodo.25564757}
 \end{enumerate}
 
 \end{document}
